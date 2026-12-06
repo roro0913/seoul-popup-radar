@@ -99,6 +99,7 @@
     .sort button{padding:7px 9px;font-size:12.5px}
     .chip{padding:7px 12px;font-size:13px}
     .fgroup.farea .chip{padding:6px 11px;font-size:12.5px}
+    .stat.hide-sm{display:none}
     h1{margin-top:10px}
     .hero{padding:24px 0 4px}
   }
@@ -246,7 +247,7 @@
     <div class="tools">
       <div class="search">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="이름·장소·태그 검색" aria-label="팝업 이름이나 장소, 태그 검색">
+        <input id="q" type="search" placeholder="이름·장소 검색" aria-label="팝업 이름이나 장소, 태그 검색">
       </div>
       <div class="sort" role="group" aria-label="정렬">
         <button data-sort="ending" aria-pressed="true">마감 임박순</button>
@@ -599,7 +600,7 @@
       '<span class="stat soon">오픈 예정 <b>' + soon + '곳</b></span>' +
       '<span class="stat urgent">D-3 이내 <b>' + urgent + '곳</b></span>' +
       '<span class="stat">기준일 <b>' + today.replace(/-/g, ".") + '</b></span>' +
-      '<span class="stat">매일 자정 자동 정리</span>';
+      '<span class="stat hide-sm">매일 자정 자동 정리</span>';
 
     var grid = document.getElementById("grid");
     var stateEl = document.getElementById("state");
