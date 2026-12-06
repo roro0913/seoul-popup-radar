@@ -45,9 +45,9 @@
   header.hero{padding:34px 0 10px}
   .brandline{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.02em;color:var(--ink-2)}
   .brandline .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-  h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;margin:14px 0 10px;letter-spacing:-.035em}
+  h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;margin:14px 0 10px;letter-spacing:-.035em;word-break:keep-all}
   h1 .accent{color:var(--accent)}
-  .lede{color:var(--ink-2);font-size:clamp(15px,2.2vw,17px);max-width:680px;margin:0}
+  .lede{color:var(--ink-2);font-size:clamp(15px,2.2vw,17px);max-width:680px;margin:0;word-break:keep-all}
   .lede strong{font-weight:700;color:var(--ink)}
   .statline{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
   .stat{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink-2);backdrop-filter:blur(6px)}
@@ -592,9 +592,10 @@
       return p.start_date <= today && dayDiff(today, p.end_date) <= 3;
     }).length;
     var soon = live.filter(function (p) { return p.start_date > today; }).length;
+    var openNow = live.length - soon;
     var stat = document.getElementById("statline");
     stat.innerHTML =
-      '<span class="stat">지금 <b>' + live.length + '곳</b> 진행 중</span>' +
+      '<span class="stat">지금 열려 있는 곳 <b>' + openNow + '곳</b></span>' +
       '<span class="stat soon">오픈 예정 <b>' + soon + '곳</b></span>' +
       '<span class="stat urgent">D-3 이내 <b>' + urgent + '곳</b></span>' +
       '<span class="stat">기준일 <b>' + today.replace(/-/g, ".") + '</b></span>' +
