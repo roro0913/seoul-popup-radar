@@ -3,6 +3,8 @@
 성수·용산·한남·잠실에서 **지금 열려 있는** 팝업·전시·마켓만 모아 보여 주고,
 **종료일이 지나면 자동으로 목록에서 사라지는** 정적 웹페이지입니다.
 
+**라이브: <https://roro0913.github.io/seoul-popup-radar/>**
+
 - `popups.json` — 검증된 팝업 데이터 (2026-12-06 기준 12건)
 - `index.html` — 데이터를 fetch해서 렌더링하는 반응형 페이지 (빌드 도구 없음)
 - `scripts/cleanup.py` — 만료 항목 삭제 스크립트
@@ -72,17 +74,14 @@ GitHub Actions는 UTC 15:10 = KST 00:10에 실행되고, 변경이 있을 때만
 워크플로가 저장소에 커밋하려면 **Settings → Actions → General → Workflow permissions**에서
 `Read and write permissions`가 켜져 있어야 합니다.
 
-## GitHub Pages 배포 (사용자 확인 후)
+## 배포 상태
 
-```bash
-cd work/seoul-popup-radar
-git init
-git add .
-git commit -m "feat: 서울 팝업 레이더"
-git branch -M main
-git remote add origin git@github.com:<계정>/seoul-popup-radar.git
-git push -u origin main
-```
+- 저장소: <https://github.com/roro0913/seoul-popup-radar> (public)
+- 라이브: <https://roro0913.github.io/seoul-popup-radar/>
+- Pages: `main` 브랜치의 `/ (root)`에서 배포 (`Deploy from a branch`)
+- Settings → Actions → General → Workflow permissions: `Read and write permissions`
+  (만료 정리가 `popups.json`을 커밋하려면 필요)
+- 만료 정리 워크플로: Actions 탭에서 `Cleanup expired popups` → `Run workflow`로 수동 실행 가능
 
-저장소 → Settings → Pages → Source: `Deploy from a branch` → `main` / `/ (root)`.
-`index.html`이 루트에 있으므로 바로 `https://<계정>.github.io/seoul-popup-radar/`로 열립니다.
+`index.html`이 루트에 있어서 `main`에 푸시하면 곧바로 반영됩니다. 커밋 푸시 후
+Actions의 `pages build and deployment`가 초록불이 되면 라이브에 적용된 상태입니다.
