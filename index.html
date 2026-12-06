@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>서울 팝업 레이더 — 끝나면 사라지는 팝업·전시·마켓</title>
-<meta name="description" content="성수·용산·한남·잠실에서 지금 열려 있는 서울 팝업스토어와 전시를 마감 임박순으로 모았습니다. 기간이 끝난 곳은 매일 자정에 자동으로 사라집니다. 네이버지도·카카오맵 이동, 주소 복사까지 한 번에.">
-<meta property="og:title" content="서울 팝업 레이더">
-<meta property="og:description" content="끝나면 사라지는 서울 팝업·전시·마켓. 마감 임박순으로 보고, 지도로 바로 이동하세요.">
+<title>서울 팝업 레이더 — 팝업·크리스마스 마켓·백화점 이벤트·빛 축제</title>
+<meta name="description" content="성수·용산·명동·광화문·여의도·잠실에서 지금 열려 있는 서울 팝업, 크리스마스 마켓, 백화점 연말 이벤트, 빛 축제를 마감 임박순으로 모았습니다. 분류·지역 필터와 지도·주소 복사까지 한 번에. 기간이 끝난 곳은 매일 자정에 자동으로 사라집니다.">
+<meta property="og:title" content="서울 팝업 레이더 — 12월 팝업·마켓·백화점 이벤트">
+<meta property="og:description" content="끝나면 사라지는 서울 팝업·크리스마스 마켓·백화점 이벤트·빛 축제. 분류와 동네로 골라 보고, 지도로 바로 이동하세요.">
 <meta name="theme-color" content="#fbf7f0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎪</text></svg>">
 <style>
@@ -47,23 +47,37 @@
   .brandline .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
   h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;margin:14px 0 10px;letter-spacing:-.035em}
   h1 .accent{color:var(--accent)}
-  .lede{color:var(--ink-2);font-size:clamp(15px,2.2vw,17px);max-width:640px;margin:0}
+  .lede{color:var(--ink-2);font-size:clamp(15px,2.2vw,17px);max-width:680px;margin:0}
   .lede strong{font-weight:700;color:var(--ink)}
   .statline{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
   .stat{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink-2);backdrop-filter:blur(6px)}
   .stat b{color:var(--ink);font-weight:800}
   .stat.urgent{background:var(--accent-soft);border-color:#f6c8bd;color:#a8301b}
+  .stat.soon{background:#eaf1ff;border-color:#c6d7f7;color:#24437f}
 
   /* ---------- toolbar ---------- */
-  .toolbar{position:sticky;top:0;z-index:30;margin-top:22px;padding:12px 0;background:linear-gradient(180deg, rgba(251,247,240,.96), rgba(251,247,240,.86));backdrop-filter:blur(10px);border-bottom:1px solid rgba(233,225,213,.7)}
-  .toolbar-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-  .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+  .toolbar{position:sticky;top:0;z-index:30;margin-top:22px;padding:11px 0;background:linear-gradient(180deg, rgba(251,247,240,.97), rgba(251,247,240,.9));backdrop-filter:blur(10px);border-bottom:1px solid rgba(233,225,213,.7)}
+  .toolbar-in{
+    display:grid;
+    grid-template-columns:1fr auto;
+    grid-template-areas:"cat tools" "area tools";
+    gap:7px 14px;
+    align-items:center;
+  }
+  .fgroup{display:flex;align-items:center;gap:9px;min-width:0}
+  .fgroup.fcat{grid-area:cat}
+  .fgroup.farea{grid-area:area}
+  .flabel{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--ink-3);width:32px}
+  .chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px;min-width:0}
   .chips::-webkit-scrollbar{display:none}
-  .chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;transition:.16s ease;color:var(--ink-2)}
+  .chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;white-space:nowrap;cursor:pointer;transition:.16s ease;color:var(--ink-2)}
   .chip:hover{border-color:#d8cdbd;transform:translateY(-1px)}
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-  .chip .n{opacity:.55;font-weight:600;margin-left:4px;font-size:12px}
-  .tools{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}
+  .chip .n{opacity:.55;font-weight:600;margin-left:4px;font-size:11.5px}
+  .chip[aria-pressed="true"] .n{opacity:.75}
+  .fgroup.farea .chip{padding:7px 12px;font-size:13px;background:rgba(255,255,255,.8)}
+  .fgroup.farea .chip[aria-pressed="true"]{background:#4b443d;border-color:#4b443d;color:#fff}
+  .tools{grid-area:tools;display:flex;gap:8px;align-items:center;flex-wrap:nowrap}
   .search{position:relative}
   .search input{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:10px 14px 10px 36px;font-size:14px;width:190px;outline:none;transition:.16s}
   .search input:focus{border-color:#c9bda9;width:230px}
@@ -75,14 +89,16 @@
   /* ---------- grid ---------- */
   main{padding:26px 0 10px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
-  @media (max-width:680px){
+  @media (max-width:760px){
     .grid{grid-template-columns:1fr;gap:16px}
-    .toolbar-in{flex-direction:column;align-items:stretch;gap:8px}
+    .toolbar-in{grid-template-columns:1fr;grid-template-areas:"cat" "area" "tools";gap:6px}
+    .flabel{display:none}
     .tools{width:100%;gap:6px}
     .search{flex:1 1 auto;min-width:0}
     .search input, .search input:focus{width:100%;padding:9px 12px 9px 34px;font-size:13.5px}
     .sort button{padding:7px 9px;font-size:12.5px}
-    .chip{padding:8px 13px;font-size:13.5px}
+    .chip{padding:7px 12px;font-size:13px}
+    .fgroup.farea .chip{padding:6px 11px;font-size:12.5px}
     h1{margin-top:10px}
     .hero{padding:24px 0 4px}
   }
@@ -98,33 +114,45 @@
   .cover.no-img .ph{display:flex}
   .ph .em{font-size:40px;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
   .ph .ph-t{font-size:13px;font-weight:800;letter-spacing:.02em;opacity:.95;max-width:86%;line-height:1.35;word-break:keep-all}
-  .ph .ph-s{font-size:11.5px;opacity:.75}
+  .ph .ph-s{font-size:11.5px;opacity:.8}
   .ph::before{content:"";position:absolute;inset:0;background:
     radial-gradient(120px 120px at 20% 20%, rgba(255,255,255,.28), transparent 60%),
     radial-gradient(160px 160px at 85% 80%, rgba(255,255,255,.22), transparent 60%);
     pointer-events:none}
-  .ph.cat-팝업{background:linear-gradient(135deg,#ffb59f,#e8563a)}
-  .ph.cat-전시{background:linear-gradient(135deg,#8db2f7,#4358c4)}
-  .ph.cat-마켓{background:linear-gradient(135deg,#6fd3ae,#12876a)}
+  .ph.cat-popup{background:linear-gradient(135deg,#ffb59f,#e8563a)}
+  .ph.cat-exhibit{background:linear-gradient(135deg,#8db2f7,#4358c4)}
+  .ph.cat-market{background:linear-gradient(135deg,#6fd3ae,#12876a)}
+  .ph.cat-dept{background:linear-gradient(135deg,#c3b0f2,#66459f)}
+  .ph.cat-light{background:linear-gradient(135deg,#ffd98a,#c98a00)}
+  .ph.cat-winter{background:linear-gradient(135deg,#9fe3f2,#1a7f9e)}
 
   .badges{position:absolute;inset:12px 12px auto 12px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
   .dday{background:rgba(29,26,23,.82);color:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:800;letter-spacing:.02em;backdrop-filter:blur(6px);display:inline-flex;align-items:center;gap:5px}
   .dday.hot{background:var(--accent);color:#fff;box-shadow:0 6px 16px -6px rgba(232,70,43,.8)}
   .dday.today{background:#fff;color:var(--accent);border:1px solid #f6c8bd}
-  .cat{background:rgba(255,255,255,.92);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;backdrop-filter:blur(6px)}
+  .dday.soon{background:rgba(24,46,92,.9);color:#fff}
+  .cat{background:rgba(255,255,255,.94);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;backdrop-filter:blur(6px);white-space:nowrap}
+  .cat.cat-popup{color:#b9361f}
+  .cat.cat-market{color:#0c6b52}
+  .cat.cat-dept{color:#5b3f91}
+  .cat.cat-exhibit{color:#3247a8}
+  .cat.cat-light{color:#8a5f00}
+  .cat.cat-winter{color:#116b86}
   .credit{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.32);padding:2px 7px;border-radius:6px;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
   .body{padding:17px 17px 15px;display:flex;flex-direction:column;gap:11px;flex:1}
-  .kicker{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.01em}
-  .kicker .area{color:var(--ink-3);font-weight:700}
-  .kicker .sep{width:3px;height:3px;border-radius:50%;background:#cfc4b6}
+  .kicker{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--ink-3);letter-spacing:.01em;flex-wrap:wrap}
+  .kicker .area{color:var(--ink-2);font-weight:800}
+  .kicker .sep{width:3px;height:3px;border-radius:50%;background:#cfc4b6;flex:0 0 auto}
+  .kicker .catks{color:var(--ink-2);font-weight:700}
   .card h2{font-size:18.5px;line-height:1.32;margin:0;letter-spacing:-.025em;font-weight:800;word-break:keep-all}
   .summary{margin:0;font-size:13.8px;color:var(--ink-2);word-break:keep-all}
 
-  .meta{display:grid;grid-template-columns:56px 1fr;gap:6px 10px;font-size:12.8px;padding:11px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+  .meta{display:grid;grid-template-columns:52px 1fr;gap:6px 10px;font-size:12.8px;padding:11px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
   .meta dt{color:var(--ink-3);font-weight:700}
   .meta dd{margin:0;color:var(--ink-2);font-weight:600}
   .meta dd.term{color:var(--ink);font-weight:800}
+  .meta dd.res{color:var(--ink);font-weight:700}
 
   .note{display:flex;gap:9px;font-size:12.8px;line-height:1.55;border-radius:12px;padding:10px 11px;word-break:keep-all}
   .note .ic{flex:0 0 auto;font-size:14px;line-height:1.45}
@@ -172,7 +200,7 @@
   .guide{margin:16px 0 0;padding:26px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
   .guide h2{margin:0 0 14px;font-size:20px;letter-spacing:-.02em}
   .guide .rows{display:grid;gap:12px}
-  .grow{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:14px 0;border-top:1px dashed var(--line);align-items:start}
+  .grow{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:14px 0;border-top:1px dashed var(--line);align-items:start}
   .grow:first-child{border-top:0;padding-top:0}
   .grow .gname{font-weight:800;font-size:14.5px;letter-spacing:-.01em}
   .grow .gname span{display:block;font-size:11.5px;color:var(--accent);font-weight:800;letter-spacing:.06em;margin-top:2px}
@@ -198,7 +226,7 @@
   <div class="wrap">
     <div class="brandline"><span class="dot"></span>SEOUL POPUP RADAR</div>
     <h1>끝나면 <span class="accent">사라지는</span><br>서울 팝업 레이더</h1>
-    <p class="lede">성수·용산·한남·잠실에서 <strong>지금 문을 연 팝업·전시·마켓</strong>만 모았어요. 기간이 지난 항목은 매일 자정에 목록에서 자동으로 내려가니, 헛걸음할 일이 없습니다.</p>
+    <p class="lede">성수·용산·명동·광화문·여의도·잠실에서 <strong>지금 문을 연 팝업, 크리스마스 마켓, 백화점 연말 연출, 빛 축제, 겨울 체험</strong>까지 한 번에 모았어요. 아직 열지 않은 곳은 <strong>오픈 날짜</strong>를 달아 미리 보여 주고, 기간이 지난 항목은 매일 자정에 자동으로 내려갑니다.</p>
     <div class="statline" id="statline" aria-live="polite">
       <span class="stat">불러오는 중…</span>
     </div>
@@ -207,16 +235,18 @@
 
 <div class="toolbar">
   <div class="wrap toolbar-in">
-    <div class="chips" role="group" aria-label="지역 필터">
-      <button class="chip" data-area="전체" aria-pressed="true">전체<span class="n" data-count="전체"></span></button>
-      <button class="chip" data-area="성수" aria-pressed="false">성수<span class="n" data-count="성수"></span></button>
-      <button class="chip" data-area="용산" aria-pressed="false">용산·한남<span class="n" data-count="용산"></span></button>
-      <button class="chip" data-area="기타" aria-pressed="false">기타<span class="n" data-count="기타"></span></button>
+    <div class="fgroup fcat">
+      <span class="flabel">분류</span>
+      <div class="chips" id="catChips" role="group" aria-label="분류 필터"></div>
+    </div>
+    <div class="fgroup farea">
+      <span class="flabel">지역</span>
+      <div class="chips" id="areaChips" role="group" aria-label="지역 필터"></div>
     </div>
     <div class="tools">
       <div class="search">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="팝업·장소 검색" aria-label="팝업 이름이나 장소 검색">
+        <input id="q" type="search" placeholder="이름·장소·태그 검색" aria-label="팝업 이름이나 장소, 태그 검색">
       </div>
       <div class="sort" role="group" aria-label="정렬">
         <button data-sort="ending" aria-pressed="true">마감 임박순</button>
@@ -237,24 +267,25 @@
     <p class="sub">인스타그램에서 주소 복사하고, 지도 앱 다시 열고, 공식 계정 뒤지는 일을 줄이려고 만들었습니다.</p>
     <div class="cols">
       <div class="col">
+        <div class="em">🧭</div>
+        <h3>분류 · 동네로 골라 보기</h3>
+        <p>위쪽 <b>분류</b> 칩(팝업 / 크리스마스·마켓 / 백화점·쇼핑몰 / 전시·볼거리)과 <b>지역</b> 칩을 함께 걸 수 있어요. 칩 옆 숫자는 지금 조건에서 실제로 볼 수 있는 개수입니다.</p>
+      </div>
+      <div class="col">
         <div class="em">⏳</div>
         <h3>마감이 코앞이면 먼저</h3>
-        <p>기본 정렬이 <b>마감 임박순</b>이에요. D-3 이하 카드는 빨간 배지로 표시되고, 종료일이 지나면 목록에서 사라집니다.</p>
+        <p>기본 정렬이 <b>마감 임박순</b>이에요. D-3 이하 카드는 빨간 배지, 아직 열지 않은 행사는 <b>‘12.11 오픈’</b> 파란 배지로 표시되고, 종료일이 지나면 목록에서 사라집니다.</p>
       </div>
       <div class="col">
         <div class="em">📍</div>
         <h3>지도·주소 원터치</h3>
-        <p>카드마다 <b>네이버지도</b>·<b>카카오맵</b> 검색 링크와 <b>주소 복사</b> 버튼이 있어요. 복사하면 “복사됨!”으로 바뀝니다.</p>
-      </div>
-      <div class="col">
-        <div class="em">🧹</div>
-        <h3>매일 자정에 자동 정리</h3>
-        <p>GitHub Actions가 KST 자정 이후 <code>popups.json</code>에서 끝난 항목을 지우고 커밋해요. 화면에서도 한 번 더 걸러 냅니다.</p>
+        <p>카드마다 <b>네이버지도</b>·<b>카카오맵</b> 검색 링크와 <b>주소 복사</b> 버튼이 있어요. 복사하면 “복사됨!”으로 바뀝니다. 예약이 필요한 곳은 <b>예약</b> 줄에 방식이 적혀 있어요.</p>
       </div>
     </div>
     <div class="prose">
-      <p><b>가는 법과 체크포인트</b>는 공식 페이지·보도자료·예매처에 적힌 주소와 운영 시간을 기준으로 정리했고, 도보 시간은 지도 서비스의 경로 안내를 참고했습니다. 현장 운영은 바뀔 수 있으니 방문 전에 카드의 공식 링크를 한 번 더 확인해 주세요.</p>
-      <p>팝업은 보통 1~3주만 열고 닫아서, 블로그 정리 글은 이미 끝난 곳이 섞여 있는 경우가 많습니다. 이 목록은 <b>종료일이 지나면 자동으로 빠지도록</b> 만들어 그 문제를 줄였습니다.</p>
+      <p><b>가는 법과 체크포인트</b>는 공식 페이지·보도자료·예매처·서울시 안내에 적힌 주소와 운영 시간을 기준으로 정리했고, 도보 시간은 지도 서비스의 경로 안내를 참고했습니다. 현장 운영은 바뀔 수 있으니 방문 전에 카드의 공식 링크를 한 번 더 확인해 주세요.</p>
+      <p>백화점 외벽 영상이나 거리 빛 축제처럼 <b>예약 없이 길에서 보는 것</b>과, <b>사전예약이 있어야 들어가는 것</b>을 카드에서 구분해 두었습니다. 팝업은 보통 1~3주만 열고 닫아서 정리 글이 금방 낡는데, 이 목록은 <b>종료일이 지나면 자동으로 빠지도록</b> 만들어 그 문제를 줄였습니다.</p>
+      <p>매일 자정 GitHub Actions가 <code>popups.json</code>에서 끝난 항목을 지우고 커밋하며, 화면에서도 같은 기준으로 한 번 더 걸러 냅니다.</p>
     </div>
   </section>
 
@@ -263,23 +294,31 @@
     <div class="rows">
       <div class="grow">
         <div class="gname">성수·서울숲<span>SEONGSU</span></div>
-        <p>연무장길·연무장5길·성수이로7가길 골목에 팝업이 몰려 있어요. 성수역 3·4번 출구에서 걸어서 5~15분 거리라 하루에 서너 곳을 묶어 돌기 좋습니다. 이번 주 목록만 봐도 연무장5길에 기묘한 이야기와 짱구 전시가 나란히 있어요.</p>
+        <p>연무장길·연무장5길·연무장17길 골목에 팝업이 몰려 있어요. 성수역 2·3번 출구에서 걸어서 5~15분 거리라 하루에 서너 곳을 묶어 돌기 좋습니다. 12월에는 에스팩토리에 디즈니 스타라이트 빌리지(12/8~)와 글로우 소사이어티 마켓(12/23~24)이 차례로 서고, 서울숲 쪽 더서울라이티움에서는 해리포터 특별전(12/17~)이 열립니다.</p>
       </div>
       <div class="grow">
-        <div class="gname">용산·한남<span>YONGSAN</span></div>
-        <p>용산역과 바로 이어지는 아이파크몰 리빙파크·도파민스테이션에 캐릭터·IP 팝업이 집중돼 있어요. 한남동은 무신사 스페이스 한남 같은 편집숍 팝업이 많고, 6호선 한강진역에서 도보 약 11분 거리예요.</p>
+        <div class="gname">용산·한남·노들섬<span>YONGSAN</span></div>
+        <p>용산역과 바로 이어지는 아이파크몰 리빙파크·도파민스테이션에 캐릭터·IP 팝업이 집중돼 있어요. 한남동은 무신사 스페이스 한남 같은 편집숍 팝업이 많고, 노들섬 한강대교 아래에서는 해진 뒤 미디어파사드 전시가 상영됩니다.</p>
       </div>
       <div class="grow">
-        <div class="gname">잠실·기타<span>ELSEWHERE</span></div>
-        <p>잠실은 롯데월드몰 실내 팝업과 월드파크 야외 마켓이 한자리에 있어요. 겨울 야외 마켓은 해가 진 뒤 조명 쇼가 시작되니, 실내 팝업을 먼저 보고 저녁에 야외로 나오는 순서가 좋습니다.</p>
+        <div class="gname">명동·광화문·청계천<span>MYEONGDONG</span></div>
+        <p>명동은 신세계스퀘어 영상과 롯데백화점 빛의 거리가 걸어서 5분 거리라 한 번에 볼 수 있어요. 12/11부터는 광화문광장 남측 마켓과 청계천 빛초롱축제가 같이 열리고, 서울광장 스케이트장은 12/18에 문을 엽니다. 광화문·을지로·회현은 지하철 한 정거장 거리예요.</p>
+      </div>
+      <div class="grow">
+        <div class="gname">여의도·잠실·강남<span>WEST &amp; EAST</span></div>
+        <p>여의도 더현대 서울 크리스마스 빌리지는 예약이 필요하고, 잠실 롯데타운 마켓은 야외 잔디광장이라 해가 진 뒤 조명 쇼가 시작돼요. 삼성동 코엑스 별마당도서관은 지하로 바로 연결돼 비 오는 날에도 편합니다.</p>
+      </div>
+      <div class="grow">
+        <div class="gname">동대문 DDP<span>DDP</span></div>
+        <p>12/17~31 DDP 222m 외벽이 미디어파사드로 변신해요. 30분마다 작품이 바뀌고 12/31에는 카운트다운과 불꽃쇼가 열립니다. 12/29~1/1 서울콘도 같은 자리에서 열려요.</p>
       </div>
     </div>
   </section>
 
   <footer>
     <p><b>서울 팝업 레이더</b> · 데이터 기준일 <span id="verified">—</span> · 시간대 Asia/Seoul</p>
-    <p>수집 항목: 이름, 지역, 분류, 기간, 운영 시간, 주소, 공식 링크, 가는 법, 체크포인트. 이미지는 공식 페이지·보도자료에서 확인된 경우에만 사용했고, 없으면 자리표시 카드로 보여 줍니다.</p>
-    <p>기간·운영 시간은 주최 측 사정으로 바뀔 수 있습니다. 방문 전 공식 채널 공지를 확인해 주세요. 잘못된 정보를 발견하면 알려 주시면 바로 고칠게요.</p>
+    <p>수집 항목: 이름, 지역, 분류, 기간, 운영 시간, 주소, 예약 방식, 공식 링크, 가는 법, 체크포인트. 이미지는 공식 페이지·보도자료에서 확인된 경우에만 사용했고, 없으면 자리표시 카드로 보여 줍니다.</p>
+    <p>기간·운영 시간·예약 조건은 주최 측 사정으로 바뀔 수 있습니다. 방문 전 공식 채널 공지를 확인해 주세요. 잘못된 정보를 발견하면 알려 주시면 바로 고칠게요.</p>
   </footer>
 </main>
 
@@ -290,15 +329,45 @@
   "use strict";
 
   var KST = "Asia/Seoul";
-  var state = { area: "전체", sort: "ending", q: "" };
-  var DATA = null;
 
-  var CAT_EMOJI = { "팝업": "🎪", "전시": "🖼️", "마켓": "🎄" };
-  var AREA_GROUP = function (area) {
-    if (area === "성수") return "성수";
-    if (area === "용산" || area === "한남") return "용산";
-    return "기타";
+  var GROUPS = ["전체", "팝업", "크리스마스·마켓", "백화점·쇼핑몰", "전시·볼거리"];
+  var AREAS  = ["전체", "성수·뚝섬", "용산·한남", "명동·광화문", "여의도", "잠실·강남", "동대문·기타"];
+
+  var GROUP_OF = {
+    "팝업": "팝업",
+    "크리스마스 마켓": "크리스마스·마켓",
+    "백화점 이벤트": "백화점·쇼핑몰",
+    "전시": "전시·볼거리",
+    "빛 축제": "전시·볼거리",
+    "겨울 체험": "전시·볼거리"
   };
+  var AREA_OF = {
+    "성수": "성수·뚝섬", "뚝섬": "성수·뚝섬",
+    "용산": "용산·한남", "한남": "용산·한남", "노들섬": "용산·한남",
+    "명동": "명동·광화문", "광화문": "명동·광화문", "청계천": "명동·광화문", "시청": "명동·광화문",
+    "여의도": "여의도",
+    "잠실": "잠실·강남", "삼성동": "잠실·강남",
+    "동대문": "동대문·기타"
+  };
+  var CAT_KEY = {
+    "팝업": "popup",
+    "크리스마스 마켓": "market",
+    "백화점 이벤트": "dept",
+    "전시": "exhibit",
+    "빛 축제": "light",
+    "겨울 체험": "winter"
+  };
+  var CAT_EMOJI = {
+    "팝업": "🎪",
+    "크리스마스 마켓": "🎄",
+    "백화점 이벤트": "🏬",
+    "전시": "🖼️",
+    "빛 축제": "✨",
+    "겨울 체험": "⛸️"
+  };
+
+  var state = { group: "전체", area: "전체", sort: "ending", q: "" };
+  var DATA = null;
 
   function todayKST() {
     try {
@@ -306,9 +375,7 @@
         timeZone: KST, year: "numeric", month: "2-digit", day: "2-digit"
       }).format(new Date());
     } catch (e) {
-      var d = new Date();
-      var p = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
-      return p;
+      return new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
     }
   }
   function dayDiff(a, b) { // b - a in days
@@ -334,6 +401,9 @@
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { t.classList.remove("show"); }, 1800);
   }
+  function groupOf(p) { return GROUP_OF[p.category] || "전시·볼거리"; }
+  function areaOf(p) { return AREA_OF[p.area] || "동대문·기타"; }
+  function catKey(p) { return CAT_KEY[p.category] || "popup"; }
 
   function naverUrl(p) {
     return "https://map.naver.com/p/search/" + encodeURIComponent(p.place + " " + p.address);
@@ -362,18 +432,70 @@
     });
   }
 
+  /* ---------- filter chips ---------- */
+  function buildChips() {
+    var catWrap = document.getElementById("catChips");
+    catWrap.innerHTML = GROUPS.map(function (g) {
+      return '<button class="chip" type="button" data-group="' + esc(g) + '" aria-pressed="' +
+        String(g === state.group) + '">' + esc(g) +
+        '<span class="n" data-cat-count="' + esc(g) + '"></span></button>';
+    }).join("");
+
+    var areaWrap = document.getElementById("areaChips");
+    areaWrap.innerHTML = AREAS.map(function (a) {
+      return '<button class="chip" type="button" data-area="' + esc(a) + '" aria-pressed="' +
+        String(a === state.area) + '">' + esc(a) +
+        '<span class="n" data-area-count="' + esc(a) + '"></span></button>';
+    }).join("");
+
+    catWrap.querySelectorAll("[data-group]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        state.group = chip.getAttribute("data-group");
+        catWrap.querySelectorAll("[data-group]").forEach(function (c) {
+          c.setAttribute("aria-pressed", String(c === chip));
+        });
+        render();
+      });
+    });
+    areaWrap.querySelectorAll("[data-area]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        state.area = chip.getAttribute("data-area");
+        areaWrap.querySelectorAll("[data-area]").forEach(function (c) {
+          c.setAttribute("aria-pressed", String(c === chip));
+        });
+        render();
+      });
+    });
+  }
+
+  /* ---------- card ---------- */
   function cardHTML(p, today) {
     var d = dayDiff(today, p.end_date);
-    var hot = d <= 3;
-    var dLabel = d === 0 ? "오늘 마감" : "D-" + d;
-    var dClass = d === 0 ? "dday today" : (hot ? "dday hot" : "dday");
+    var upcoming = p.start_date > today;
+    var badgeCls, badgeText;
+    if (upcoming) {
+      badgeCls = "dday soon";
+      badgeText = fmtDate(p.start_date) + " 오픈";
+    } else if (d === 0) {
+      badgeCls = "dday today";
+      badgeText = "오늘 마감";
+    } else if (d <= 3) {
+      badgeCls = "dday hot";
+      badgeText = "D-" + d;
+    } else {
+      badgeCls = "dday";
+      badgeText = "D-" + d;
+    }
+
     var cat = p.category || "팝업";
+    var ck = catKey(p);
     var em = CAT_EMOJI[cat] || "🎪";
     var hasImg = !!p.image_url;
     var imgTag = hasImg
       ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.title) + ' 포스터" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'.cover\').classList.add(\'no-img\')">'
       : "";
     var credit = (hasImg && p.image_credit) ? '<span class="credit">' + esc(p.image_credit) + "</span>" : "";
+
     var officialBtn = p.official_url
       ? '<a class="btn btn-official" href="' + esc(p.official_url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(p.official_label || "공식 링크") + '">' +
         '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>' +
@@ -386,12 +508,12 @@
     '<article class="card" data-id="' + esc(p.id) + '">' +
       '<div class="cover' + (hasImg ? "" : " no-img") + '">' +
         imgTag +
-        '<div class="ph cat-' + esc(cat) + '"><span class="em">' + em + '</span><span class="ph-t">' + esc(p.place) + '</span><span class="ph-s">' + esc(p.area) + ' · ' + esc(cat) + '</span></div>' +
-        '<div class="badges"><span class="' + dClass + '">' + dLabel + '</span><span class="cat">' + esc(cat) + '</span></div>' +
+        '<div class="ph cat-' + esc(ck) + '"><span class="em">' + em + '</span><span class="ph-t">' + esc(p.place) + '</span><span class="ph-s">' + esc(p.area) + ' · ' + esc(cat) + '</span></div>' +
+        '<div class="badges"><span class="' + badgeCls + '">' + badgeText + '</span><span class="cat cat-' + esc(ck) + '">' + esc(cat) + '</span></div>' +
         credit +
       '</div>' +
       '<div class="body">' +
-        '<div class="kicker"><span>' + esc(p.area) + '</span><span class="sep"></span><span class="area">' + esc(p.place) + '</span></div>' +
+        '<div class="kicker"><span class="area">' + esc(p.area) + '</span><span class="sep"></span><span class="catks">' + esc(p.place) + '</span></div>' +
         '<h2>' + esc(p.title) + '</h2>' +
         '<p class="summary">' + esc(p.summary) + '</p>' +
         '<dl class="meta">' +
@@ -399,6 +521,7 @@
           '<dt>운영</dt><dd>' + esc(p.hours) + '</dd>' +
           '<dt>주소</dt><dd>' + esc(p.address) + '</dd>' +
           '<dt>입장</dt><dd>' + esc(p.admission) + '</dd>' +
+          '<dt>예약</dt><dd class="res">' + esc(p.reservation || "자유 관람") + '</dd>' +
         '</dl>' +
         '<div class="note go"><span class="ic">🚇</span><span><b>가는 법</b> · ' + esc(p.how_to_go) + '</span></div>' +
         '<div class="note tip"><span class="ic">💡</span><span><b>체크포인트</b> · ' + esc(p.checkpoint) + '</span></div>' +
@@ -416,6 +539,7 @@
     '</article>';
   }
 
+  /* ---------- render ---------- */
   function render() {
     if (!DATA) return;
     var today = todayKST();
@@ -424,18 +548,37 @@
     // 이중 안전장치: 종료일이 지난 항목은 화면에서도 제외
     var live = all.filter(function (p) { return dayDiff(today, p.end_date) >= 0; });
 
-    // counts
-    var counts = { "전체": live.length, "성수": 0, "용산": 0, "기타": 0 };
-    live.forEach(function (p) { counts[AREA_GROUP(p.area)]++; });
-    document.querySelectorAll("[data-count]").forEach(function (el) {
-      el.textContent = counts[el.getAttribute("data-count")] || 0;
+    // 칩 카운트 — 다른 축의 필터를 적용한 기준으로 센다
+    var baseForCat = live.filter(function (p) {
+      return state.area === "전체" || areaOf(p) === state.area;
+    });
+    var catCounts = { "전체": baseForCat.length };
+    GROUPS.slice(1).forEach(function (g) {
+      catCounts[g] = baseForCat.filter(function (p) { return groupOf(p) === g; }).length;
+    });
+    document.querySelectorAll("[data-cat-count]").forEach(function (el) {
+      el.textContent = catCounts[el.getAttribute("data-cat-count")] || 0;
+    });
+
+    var baseForArea = live.filter(function (p) {
+      return state.group === "전체" || groupOf(p) === state.group;
+    });
+    var areaCounts = { "전체": baseForArea.length };
+    AREAS.slice(1).forEach(function (a) {
+      areaCounts[a] = baseForArea.filter(function (p) { return areaOf(p) === a; }).length;
+    });
+    document.querySelectorAll("[data-area-count]").forEach(function (el) {
+      el.textContent = areaCounts[el.getAttribute("data-area-count")] || 0;
     });
 
     var q = state.q.trim().toLowerCase();
     var list = live.filter(function (p) {
-      if (state.area !== "전체" && AREA_GROUP(p.area) !== state.area) return false;
+      if (state.group !== "전체" && groupOf(p) !== state.group) return false;
+      if (state.area !== "전체" && areaOf(p) !== state.area) return false;
       if (!q) return true;
-      return (p.title + " " + p.place + " " + p.address + " " + p.summary + " " + p.area).toLowerCase().indexOf(q) > -1;
+      var hay = [p.title, p.place, p.address, p.summary, p.area, p.category,
+                 (p.tags || []).join(" "), p.checkpoint].join(" ").toLowerCase();
+      return hay.indexOf(q) > -1;
     });
 
     list.sort(function (a, b) {
@@ -445,10 +588,14 @@
     });
 
     // stats
-    var urgent = live.filter(function (p) { return dayDiff(today, p.end_date) <= 3; }).length;
+    var urgent = live.filter(function (p) {
+      return p.start_date <= today && dayDiff(today, p.end_date) <= 3;
+    }).length;
+    var soon = live.filter(function (p) { return p.start_date > today; }).length;
     var stat = document.getElementById("statline");
     stat.innerHTML =
       '<span class="stat">지금 <b>' + live.length + '곳</b> 진행 중</span>' +
+      '<span class="stat soon">오픈 예정 <b>' + soon + '곳</b></span>' +
       '<span class="stat urgent">D-3 이내 <b>' + urgent + '곳</b></span>' +
       '<span class="stat">기준일 <b>' + today.replace(/-/g, ".") + '</b></span>' +
       '<span class="stat">매일 자정 자동 정리</span>';
@@ -458,7 +605,7 @@
 
     if (!list.length) {
       grid.innerHTML = "";
-      stateEl.innerHTML = '<div class="state"><div class="em">🧹</div><h3>조건에 맞는 팝업이 없어요</h3><p>필터를 바꾸거나 검색어를 지워 보세요. 끝난 팝업은 자동으로 내려갔을 수 있어요.</p></div>';
+      stateEl.innerHTML = '<div class="state"><div class="em">🧹</div><h3>조건에 맞는 곳이 없어요</h3><p>분류·지역 필터를 바꾸거나 검색어를 지워 보세요. 끝난 행사는 자동으로 내려갔을 수 있어요.</p></div>';
       return;
     }
     stateEl.innerHTML = "";
@@ -481,16 +628,7 @@
     });
   });
 
-  // 필터 / 정렬 / 검색
-  document.querySelectorAll(".chip").forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      state.area = chip.getAttribute("data-area");
-      document.querySelectorAll(".chip").forEach(function (c) {
-        c.setAttribute("aria-pressed", String(c === chip));
-      });
-      render();
-    });
-  });
+  // 정렬 / 검색
   document.querySelectorAll("[data-sort]").forEach(function (b) {
     b.addEventListener("click", function () {
       state.sort = b.getAttribute("data-sort");
@@ -502,6 +640,8 @@
   });
   var qEl = document.getElementById("q");
   qEl.addEventListener("input", function () { state.q = qEl.value; render(); });
+
+  buildChips();
 
   // load
   fetch("popups.json?ts=" + Date.now(), { cache: "no-store" })
