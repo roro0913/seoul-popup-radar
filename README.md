@@ -6,7 +6,7 @@
 
 **라이브: <https://roro0913.github.io/seoul-popup-radar/>**
 
-- `popups.json` — 검증된 데이터 (2026-12-06 기준 32건)
+- `popups.json` — 검증된 데이터 (2026-12-06 기준 41건)
 - `index.html` — 데이터를 fetch해서 렌더링하는 반응형 페이지 (빌드 도구 없음)
 - `scripts/cleanup.py` — 만료 항목 삭제 스크립트
 - `.github/workflows/cleanup-expired.yml` — 매일 KST 00:10에 스크립트를 돌려 커밋
