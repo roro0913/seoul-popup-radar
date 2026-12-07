@@ -6,7 +6,7 @@
     "last_verified": "2026-12-07",
     "timezone": "Asia/Seoul",
     "count": 84,
-    "note": "2026-12-07 기준으로 공식 페이지·지자체 공지·한국관광공사 축제 정보·코엑스 공식 행사 일정에서 확인한 84건입니다. 서울 팝업·크리스마스 마켓·백화점 연말 연출·빛 축제·겨울 체험에 전국 주요 지역축제 23건(서울 6 · 수도권 4 · 전국 13)과 코엑스 행사·박람회·팝업 14건, 캐릭터·애니 IP 팝업·전시 6건(산엑스 유니버스·주술회전展·무민·52TOYS·동물의 숲 촬영 이벤트·매니어리틀)을 더했습니다. '캐릭터·애니'는 분류와 겹쳐서 걸리는 교차 태그로, popups.json의 tags에 '캐릭터·애니'가 있는 항목이 이 칩에 모입니다(원래 분류인 팝업·전시 칩에도 그대로 남습니다). 코엑스 항목은 무료 입장인지, 유료라면 사전등록·현장 요금을 admission에 그대로 적었습니다. 아직 열지 않은 행사는 카드에 '오픈 예정'으로 표시하고, end_date가 지난 항목은 clean-up 배치가 매일 KST 자정 이후 popups.json에서 지우며 브라우저에서도 같은 기준으로 한 번 더 걸러 냅니다."
+    "note": "2026-12-07 기준으로 공식 페이지·지자체 공지·한국관광공사 축제 정보·코엑스 공식 행사 일정에서 확인한 84건입니다. 서울 팝업·크리스마스 마켓·백화점 연말 연출·빛 축제·겨울 체험에 전국 주요 지역축제 23건(서울 6 · 수도권 4 · 전국 13)과 코엑스 행사·박람회·팝업 14건, 캐릭터·애니 IP 팝업·전시 6건(산엑스 유니버스·주술회전展·무민·52TOYS·동물의 숲 촬영 이벤트·매니어리틀)을 더했습니다. '캐릭터·애니'는 분류와 겹쳐서 걸리는 교차 태그로, popups.json의 tags에 '캐릭터·애니'가 있는 항목이 이 칩에 모입니다(원래 분류인 팝업·전시 칩에도 그대로 남습니다). 코엑스 항목은 무료 입장인지, 유료라면 사전등록·현장 요금을 admission에 그대로 적었습니다. 아직 열지 않은 행사는 카드에 '오픈 예정'으로 표시하고, end_date가 지난 항목은 clean-up 배치가 매일 KST 자정 이후 popups.json에서 지우며 브라우저에서도 같은 기준으로 한 번 더 걸러 냅니다. 2026-12-07 예약·할인 링크 보강: 예약/예매가 필요한 16건에 reservation_url·reservation_label을, 할인·사전등록 혜택이 있는 10건에 discount_url·discount_label을 주최 측 공식 예매처·공지에서 확인해 넣었습니다(코엑스 박람회 사전등록 5건, 오슬로우·공예트렌드 등). 확인되지 않은 링크는 넣지 않았습니다."
   },
   "popups": [
     {
@@ -36,7 +36,9 @@
         "굿즈",
         "스탬프투어"
       ],
-      "verified_at": "2026-12-06"
+      "verified_at": "2026-12-06",
+      "reservation_url": "https://ko.myfavy.co.kr/popups/6afa63a92f1cf3d90a8f30f5",
+      "reservation_label": "FAVY 사전예약"
     },
     {
       "id": "shinchan-space-time-adventure",
@@ -66,7 +68,9 @@
         "실내",
         "캐릭터·애니"
       ],
-      "verified_at": "2026-12-06"
+      "verified_at": "2026-12-06",
+      "reservation_url": "https://be-mill.com/products/view/AK9G084N1H",
+      "reservation_label": "비밀 사전예매"
     },
     {
       "id": "harry-potter-hogwarts-seongsu",
@@ -95,7 +99,9 @@
         "라이선스",
         "굿즈"
       ],
-      "verified_at": "2026-12-06"
+      "verified_at": "2026-12-06",
+      "reservation_url": "https://booking.kakao.com/detail/ticketStore/313751",
+      "reservation_label": "카카오 예매"
     },
     {
       "id": "disney-starlight-village-seongsu",
@@ -912,7 +918,9 @@
         "핀란드",
         "사전예약"
       ],
-      "verified_at": "2026-12-06"
+      "verified_at": "2026-12-06",
+      "reservation_url": "https://www.winterfestival.co.kr/join-guide",
+      "reservation_label": "사전신청 (12/10~30)"
     },
     {
       "id": "lotte-town-christmas-market",
@@ -972,7 +980,9 @@
         "굿즈",
         "캐릭터·애니"
       ],
-      "verified_at": "2026-12-06"
+      "verified_at": "2026-12-06",
+      "reservation_url": "https://www.popcondplay.com/reserve/view/121",
+      "reservation_label": "팝콘D플레이 사전예약"
     },
     {
       "id": "ganadi-post-office-thehyundai",
@@ -1003,7 +1013,9 @@
         "굿즈",
         "캐릭터·애니"
       ],
-      "verified_at": "2026-12-06"
+      "verified_at": "2026-12-06",
+      "reservation_url": "https://booking.naver.com/booking/6/bizes/1442920",
+      "reservation_label": "네이버 사전예약 (2차 12/11 19시)"
     },
     {
       "id": "slamdunk-the-origin-yongsan",
@@ -1034,7 +1046,9 @@
         "굿즈",
         "캐릭터·애니"
       ],
-      "verified_at": "2026-12-06"
+      "verified_at": "2026-12-06",
+      "reservation_url": "https://booking.naver.com/booking/12/bizes/1778508/items/8217357",
+      "reservation_label": "네이버 사전예약"
     },
     {
       "id": "fable-unfinished-fable-seongsu",
@@ -1154,7 +1168,9 @@
         "더헤리티지",
         "전시"
       ],
-      "verified_at": "2026-12-06"
+      "verified_at": "2026-12-06",
+      "reservation_url": "https://nol.yanolja.com/ticket/products/26016124",
+      "reservation_label": "NOL 예매"
     },
     {
       "id": "marie-antoinette-style-nmk",
@@ -1184,7 +1200,9 @@
         "전시",
         "용산"
       ],
-      "verified_at": "2026-12-06"
+      "verified_at": "2026-12-06",
+      "reservation_url": "https://www.ticketlink.co.kr/product/67417",
+      "reservation_label": "티켓링크 예매"
     },
     {
       "id": "thibaut-herem-groundseesaw",
@@ -1214,7 +1232,11 @@
         "전시",
         "일러스트"
       ],
-      "verified_at": "2026-12-06"
+      "verified_at": "2026-12-06",
+      "reservation_url": "https://ticket.melon.com/performance/index.htm?prodId=214254",
+      "reservation_label": "멜론티켓 예매",
+      "discount_url": "https://ticket.melon.com/performance/index.htm?prodId=214254",
+      "discount_label": "얼리버드 12,000원 (~12/10)"
     },
     {
       "id": "sanx-universe-hongdae",
@@ -1277,7 +1299,9 @@
         "캐릭터·애니",
         "홍대"
       ],
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "reservation_url": "https://ticket.yes24.com/Perf/60537",
+      "reservation_label": "예스24 예매"
     },
     {
       "id": "moomin-popup-yeouido",
@@ -1524,7 +1548,9 @@
         "전시",
         "무료"
       ],
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "reservation_url": "https://forms.gle/PE37zH3yDeKJH9zK6",
+      "reservation_label": "문화프로그램 사전예약"
     },
     {
       "id": "seoulcon-2026",
@@ -1614,7 +1640,11 @@
         "실내",
         "공예"
       ],
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "reservation_url": "https://ohslowmarket.com/tickets",
+      "reservation_label": "온라인 예매 8,000원",
+      "discount_url": "https://ohslowmarket.com/tickets",
+      "discount_label": "현장 10,000원 → 온라인 8,000원 (20% 할인)"
     },
     {
       "id": "yangpyeong-ice-trout-festival-2026",
@@ -1644,7 +1674,9 @@
         "양평",
         "아이와함께"
       ],
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "reservation_url": "https://soomyland.com/main/main.php",
+      "reservation_label": "체험 예약"
     },
     {
       "id": "pocheon-dongjanggun-festival-2026",
@@ -1794,7 +1826,9 @@
         "겨울축제",
         "1박여행"
       ],
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "reservation_url": "https://festival700.or.kr/user/pg_ice_fishing",
+      "reservation_label": "얼음낚시 예매"
     },
     {
       "id": "hongcheon-ggongggong-festival-2027",
@@ -2242,7 +2276,9 @@
         "코엑스",
         "마켓"
       ],
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "discount_url": "https://front.maketicket.co.kr/ticket/GD2603224",
+      "discount_label": "사전등록 8,000원 (현장 10,000원)"
     },
     {
       "id": "coex-craft-trend-fair-2026",
@@ -2271,7 +2307,11 @@
         "코엑스",
         "전시"
       ],
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "reservation_url": "https://www.crafttrendfair.co.kr/tickets/",
+      "reservation_label": "온라인 예매 (12/13까지 9,000원)",
+      "discount_url": "https://www.crafttrendfair.co.kr/tickets/",
+      "discount_label": "12/13까지 할인예매 (9,000원)"
     },
     {
       "id": "coex-home-table-deco-fair-2026",
@@ -2387,7 +2427,9 @@
         "반려동물",
         "코엑스"
       ],
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "discount_url": "https://kanacat.co.kr/registration/#/pre-reg/1044",
+      "discount_label": "사전등록 시 3일 무료 (현장 10,000원)"
     },
     {
       "id": "coex-hotel-fair-2027",
@@ -2416,7 +2458,9 @@
         "코엑스",
         "B2B"
       ],
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "discount_url": "https://hotelfair.co.kr/intro_registration_/",
+      "discount_label": "사전등록 시 무료 (현장 20,000원)"
     },
     {
       "id": "coex-housing-landscape-fair-2027",
@@ -2445,7 +2489,9 @@
         "정원",
         "코엑스"
       ],
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "discount_url": "https://www.dong-afairs.co.kr/sub_guide/viewapp.php",
+      "discount_label": "사전등록 시 무료 초청장 (1매 2인)"
     },
     {
       "id": "coex-korea-education-fair-2027",
@@ -2474,7 +2520,9 @@
         "코엑스",
         "박람회"
       ],
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "discount_url": "https://www.educationkorea.kr/registration",
+      "discount_label": "사전등록 8,000원 (현장 15,000원)"
     },
     {
       "id": "coex-k-illustration-fair-2027",
@@ -2503,7 +2551,9 @@
         "코엑스",
         "전시"
       ],
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "discount_url": "https://front.maketicket.co.kr/ticket/GD2610556",
+      "discount_label": "사전예매 9,000원 (1/26까지)"
     }
   ]
 }
