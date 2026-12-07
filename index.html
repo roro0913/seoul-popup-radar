@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>서울 팝업 레이더 — 팝업·크리스마스 마켓·백화점 이벤트·빛 축제</title>
-<meta name="description" content="성수·용산·명동·광화문·여의도·잠실에서 지금 열려 있는 서울 팝업, 크리스마스 마켓, 백화점 연말 이벤트, 빛 축제를 마감 임박순으로 모았습니다. 분류·지역 필터와 지도·주소 복사까지 한 번에. 기간이 끝난 곳은 매일 자정에 자동으로 사라집니다.">
-<meta property="og:title" content="서울 팝업 레이더 — 12월 팝업·마켓·백화점 이벤트">
-<meta property="og:description" content="끝나면 사라지는 서울 팝업·크리스마스 마켓·백화점 이벤트·빛 축제. 분류와 동네로 골라 보고, 지도로 바로 이동하세요.">
+<title>서울 팝업 레이더 — 팝업·마켓·빛 축제 + 전국 지역축제</title>
+<meta name="description" content="성수·용산·명동·광화문·여의도·잠실에서 지금 열려 있는 서울 팝업, 크리스마스 마켓, 백화점 연말 이벤트, 빛 축제에 전국 주요 지역축제까지 마감 임박순으로 모았습니다. 분류·지역 필터와 지도·주소 복사까지 한 번에. 기간이 끝난 곳은 매일 자정에 자동으로 사라집니다.">
+<meta property="og:title" content="서울 팝업 레이더 — 12월 팝업·마켓·백화점 이벤트 + 전국 지역축제">
+<meta property="og:description" content="끝나면 사라지는 서울 팝업·크리스마스 마켓·빛 축제, 그리고 겨울에 열리는 전국 지역축제. 분류와 지역으로 골라 보고, 지도로 바로 이동하세요.">
 <meta name="theme-color" content="#fbf7f0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎪</text></svg>">
 <style>
@@ -131,6 +131,7 @@
   .ph.cat-dept{background:linear-gradient(135deg,#c3b0f2,#66459f)}
   .ph.cat-light{background:linear-gradient(135deg,#ffd98a,#c98a00)}
   .ph.cat-winter{background:linear-gradient(135deg,#9fe3f2,#1a7f9e)}
+  .ph.cat-festival{background:linear-gradient(135deg,#f9a8d4,#be185d)}
 
   .badges{position:absolute;inset:12px 12px auto 12px;display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
   .bl{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-start;min-width:0}
@@ -151,6 +152,7 @@
   .cat.cat-exhibit{color:#3247a8}
   .cat.cat-light{color:#8a5f00}
   .cat.cat-winter{color:#116b86}
+  .cat.cat-festival{color:#9d174d}
   .credit{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.32);padding:2px 7px;border-radius:6px;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
   .body{padding:17px 17px 15px;display:flex;flex-direction:column;gap:11px;flex:1}
@@ -239,7 +241,7 @@
   <div class="wrap">
     <div class="brandline"><span class="dot"></span>SEOUL POPUP RADAR</div>
     <h1>끝나면 <span class="accent">사라지는</span><br>서울 팝업 레이더</h1>
-    <p class="lede">성수·용산·명동·광화문·여의도·잠실에서 <strong>지금 문을 연 팝업, 크리스마스 마켓, 백화점 연말 연출, 빛 축제, 겨울 체험</strong>까지 한 번에 모았어요. 열려 있는 곳은 <strong>진행중 · 종료 D-day</strong>로, 아직 열지 않은 곳은 <strong>오픈 예정 · 오픈 D-day</strong>로 구분해 보여 주고, 기간이 지난 항목은 매일 자정에 자동으로 내려갑니다.</p>
+    <p class="lede">성수·용산·명동·광화문·여의도·잠실에서 <strong>지금 문을 연 팝업, 크리스마스 마켓, 백화점 연말 연출, 빛 축제, 겨울 체험</strong>까지 한 번에 모았어요. 여기에 <strong>서울·수도권·전국의 겨울 지역축제</strong>도 함께 담았습니다 — 빙어·송어 잡기부터 곶감·숭어·치즈 같은 로컬 먹거리 축제, 해맞이·제야 행사까지요. 열려 있는 곳은 <strong>진행중 · 종료 D-day</strong>로, 아직 열지 않은 곳은 <strong>오픈 예정 · 오픈 D-day</strong>로 구분해 보여 주고, 기간이 지난 항목은 매일 자정에 자동으로 내려갑니다.</p>
     <div class="statline" id="statline" aria-live="polite">
       <span class="stat">불러오는 중…</span>
     </div>
@@ -281,8 +283,8 @@
     <div class="cols">
       <div class="col">
         <div class="em">🧭</div>
-        <h3>분류 · 동네로 골라 보기</h3>
-        <p>위쪽 <b>분류</b> 칩(팝업 / 크리스마스·마켓 / 백화점·쇼핑몰 / 전시·볼거리)과 <b>지역</b> 칩을 함께 걸 수 있어요. 칩 옆 숫자는 지금 조건에서 실제로 볼 수 있는 개수입니다.</p>
+        <h3>분류 · 지역으로 골라 보기</h3>
+        <p>위쪽 <b>분류</b> 칩(팝업 / 크리스마스·마켓 / 백화점·쇼핑몰 / 전시·볼거리 / 지역축제)과 <b>지역</b> 칩(서울 동네별 + 수도권·경기 + 전국·지방)을 함께 걸 수 있어요. 칩 옆 숫자는 지금 조건에서 실제로 볼 수 있는 개수입니다.</p>
       </div>
       <div class="col">
         <div class="em">⏳</div>
@@ -299,6 +301,7 @@
       <p><b>가는 법과 체크포인트</b>는 공식 페이지·보도자료·예매처·서울시 안내에 적힌 주소와 운영 시간을 기준으로 정리했고, 도보 시간은 지도 서비스의 경로 안내를 참고했습니다. 현장 운영은 바뀔 수 있으니 방문 전에 카드의 공식 링크를 한 번 더 확인해 주세요.</p>
       <p>백화점 외벽 영상이나 거리 빛 축제처럼 <b>예약 없이 길에서 보는 것</b>과, <b>사전예약이 있어야 들어가는 것</b>을 카드에서 구분해 두었습니다. 팝업은 보통 1~3주만 열고 닫아서 정리 글이 금방 낡는데, 이 목록은 <b>종료일이 지나면 자동으로 빠지도록</b> 만들어 그 문제를 줄였습니다.</p>
       <p>매일 자정 GitHub Actions가 <code>popups.json</code>에서 끝난 항목을 지우고 커밋하며, 화면에서도 같은 기준으로 한 번 더 걸러 냅니다.</p>
+      <p><b>지역축제</b>는 서울·수도권·전국을 함께 담았고, 기간은 지자체 공지·축제 공식 홈페이지·한국관광공사 축제 정보에 적힌 실제 개최 일정만 넣었습니다. 세부 프로그램과 요금은 개막 전에 바뀔 수 있어 카드마다 확인 시점을 적어 두었어요.</p>
     </div>
   </section>
 
@@ -325,6 +328,14 @@
         <div class="gname">동대문 DDP<span>DDP</span></div>
         <p>12/17~31 DDP 222m 외벽이 미디어파사드로 변신해요. 30분마다 작품이 바뀌고 12/31에는 카운트다운과 불꽃쇼가 열립니다. 12/29~1/1 서울콘도 같은 자리에서 열려요.</p>
       </div>
+      <div class="grow">
+        <div class="gname">수도권·경기<span>GYEONGGI · INCHEON</span></div>
+        <p>서울에서 한 시간 안팎이면 닿는 겨울 축제예요. 양평 수미마을(12/5~)과 포천 백운계곡(12/24~)에서 빙어·송어를 잡고 눈썰매를 탈 수 있고, 인천 상상플랫폼에서는 12/20까지 금·토·일만 빈티지 크리스마스 마켓을 열어요. 용인 한국민속촌은 1/24까지 정령 테마 겨울 축제예요.</p>
+      </div>
+      <div class="grow">
+        <div class="gname">전국 지역축제<span>NATIONWIDE</span></div>
+        <p>1박으로 다녀올 만한 겨울 축제를 골랐어요. 12월에는 논산 양촌곶감(12/11~13)·부안 설숭어(12/11~12)·임실 산타축제(12/25~27) 같은 로컬 먹거리 축제가 이어지고, 1월에는 화천 산천어(1/9~31)·평창 송어(1/1~31)·홍천 꽁꽁(1/8~24)이 한꺼번에 열려요. 봉화 분천 산타마을은 12/19부터 두 달 가까이 이어집니다.</p>
+      </div>
     </div>
   </section>
 
@@ -343,8 +354,8 @@
 
   var KST = "Asia/Seoul";
 
-  var GROUPS = ["전체", "팝업", "크리스마스·마켓", "백화점·쇼핑몰", "전시·볼거리"];
-  var AREAS  = ["전체", "성수·뚝섬", "용산·한남", "명동·광화문", "여의도", "잠실·강남", "동대문·기타"];
+  var GROUPS = ["전체", "팝업", "크리스마스·마켓", "백화점·쇼핑몰", "전시·볼거리", "지역축제"];
+  var AREAS  = ["전체", "성수·뚝섬", "용산·한남", "명동·광화문", "여의도", "잠실·강남", "동대문", "강서·마곡", "수도권·경기", "전국·지방"];
 
   var GROUP_OF = {
     "팝업": "팝업",
@@ -352,15 +363,30 @@
     "백화점 이벤트": "백화점·쇼핑몰",
     "전시": "전시·볼거리",
     "빛 축제": "전시·볼거리",
-    "겨울 체험": "전시·볼거리"
+    "겨울 체험": "전시·볼거리",
+    "지역축제": "지역축제"
   };
   var AREA_OF = {
     "성수": "성수·뚝섬", "뚝섬": "성수·뚝섬",
     "용산": "용산·한남", "한남": "용산·한남", "노들섬": "용산·한남",
-    "명동": "명동·광화문", "광화문": "명동·광화문", "청계천": "명동·광화문", "시청": "명동·광화문",
+    "명동": "명동·광화문", "광화문": "명동·광화문", "청계천": "명동·광화문", "시청": "명동·광화문", "종로": "명동·광화문",
     "여의도": "여의도",
-    "잠실": "잠실·강남", "삼성동": "잠실·강남",
-    "동대문": "동대문·기타"
+    "잠실": "잠실·강남", "삼성동": "잠실·강남", "강남": "잠실·강남",
+    "동대문": "동대문",
+    "마곡": "강서·마곡",
+    // 수도권
+    "인천": "수도권·경기", "경기": "수도권·경기", "수원": "수도권·경기", "용인": "수도권·경기",
+    "양평": "수도권·경기", "가평": "수도권·경기", "포천": "수도권·경기", "고양": "수도권·경기",
+    "안산": "수도권·경기", "남양주": "수도권·경기", "파주": "수도권·경기",
+    // 전국
+    "부산": "전국·지방", "해운대": "전국·지방", "울산": "전국·지방", "대구": "전국·지방",
+    "경주": "전국·지방", "포항": "전국·지방", "안동": "전국·지방", "봉화": "전국·지방",
+    "화천": "전국·지방", "평창": "전국·지방", "강원": "전국·지방", "횡성": "전국·지방",
+    "홍천": "전국·지방", "인제": "전국·지방", "태백": "전국·지방", "춘천": "전국·지방",
+    "강릉": "전국·지방", "청양": "전국·지방", "부여": "전국·지방", "논산": "전국·지방",
+    "보령": "전국·지방", "서천": "전국·지방", "전주": "전국·지방", "부안": "전국·지방",
+    "임실": "전국·지방", "진안": "전국·지방", "함양": "전국·지방", "거제": "전국·지방",
+    "여수": "전국·지방", "함평": "전국·지방", "담양": "전국·지방", "제주": "전국·지방"
   };
   var CAT_KEY = {
     "팝업": "popup",
@@ -368,7 +394,8 @@
     "백화점 이벤트": "dept",
     "전시": "exhibit",
     "빛 축제": "light",
-    "겨울 체험": "winter"
+    "겨울 체험": "winter",
+    "지역축제": "festival"
   };
   var CAT_EMOJI = {
     "팝업": "🎪",
@@ -376,7 +403,8 @@
     "백화점 이벤트": "🏬",
     "전시": "🖼️",
     "빛 축제": "✨",
-    "겨울 체험": "⛸️"
+    "겨울 체험": "⛸️",
+    "지역축제": "🎉"
   };
 
   var state = { group: "전체", area: "전체", sort: "ending", q: "" };
@@ -411,7 +439,7 @@
     toast._t = setTimeout(function () { t.classList.remove("show"); }, 1800);
   }
   function groupOf(p) { return GROUP_OF[p.category] || "전시·볼거리"; }
-  function areaOf(p) { return AREA_OF[p.area] || "동대문·기타"; }
+  function areaOf(p) { return AREA_OF[p.area] || "전국·지방"; }
   function catKey(p) { return CAT_KEY[p.category] || "popup"; }
 
   function naverUrl(p) {
