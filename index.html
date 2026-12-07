@@ -1346,7 +1346,11 @@
   function initMap(L) {
     if (mapRuntime.map) return mapRuntime.map;
     var el = document.getElementById("mapView");
-    var map = L.map(el, { zoomControl: true, scrollWheelZoom: true });
+    // 휠은 처음엔 페이지 스크롤로 두고, 지도를 한 번 누른 뒤에만 확대/축소에 쓴다.
+    var map = L.map(el, { zoomControl: true, scrollWheelZoom: false });
+    map.on("click", function () {
+      if (map.scrollWheelZoom && !map.scrollWheelZoom.enabled()) map.scrollWheelZoom.enable();
+    });
     L.tileLayer(TILE_URL, { maxZoom: 19, attribution: TILE_ATTR }).addTo(map);
     map.setView([37.5665, 126.978], 11);
     mapRuntime.layer = L.featureGroup().addTo(map);
