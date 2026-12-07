@@ -8,6 +8,8 @@
 **기준일** 배지를 누르면 다른 날짜로 바꿔 그날 기준으로 미리 볼 수 있습니다.
 카드의 **♡ 찜**으로 담아 두는 **장바구니형 찜 목록**(localStorage 저장 · 목록 복사 · 기간 지난 찜 자동 정리),
 그리고 예매처가 확인된 곳의 **🎟 예약·예매** 버튼과 사전등록·얼리버드 혜택이 확인된 곳의 **🏷 할인·사전등록** 버튼이 있습니다.
+여기에 **무료 입장만** 필터, **리스트 ↔ 지도 보기**(Leaflet + OpenStreetMap, API 키 없음), 찜 목록을 링크로 보내는 **코스 링크 공유**(`?wish=id1,id2`),
+그리고 지방 축제 카드의 **🏨 근처 숙소 보기** 제휴 슬롯과 **방문자·클릭 추적 뼈대**가 붙어 있습니다.
 
 **라이브: <https://roro0913.github.io/seoul-popup-radar/>**
 
@@ -39,6 +41,8 @@ python3 -m http.server 8000
   "category": "팝업 | 크리스마스 마켓 | 백화점 이벤트 | 전시 | 빛 축제 | 겨울 체험 | 지역축제",
   "place": "장소명 (지도 검색에 쓰임)",
   "address": "도로명 주소",
+  "lat": 37.544427,
+  "lng": 127.052051,
   "start_date": "YYYY-MM-DD",
   "end_date": "YYYY-MM-DD",
   "hours": "운영 시간",
@@ -64,6 +68,10 @@ python3 -m http.server 8000
 
 `image_url`이 `null`이면 카드에 지역·분류별 그라데이션 자리표시가 뜹니다.
 `official_url`이 `null`이면 버튼이 `출처 보기`로 바뀌어 `source_url`을 엽니다.
+
+`lat`·`lng`는 **선택 필드**입니다. 있으면 지도 보기에 핀이 찍히고, 없으면 그 항목만 지도에서 조용히 건너뛰며 목록에는 그대로 나옵니다.
+2026-12-07 기준 84건 모두 `address`를 Kakao 지도로 지오코딩해 채웠습니다. 새 항목을 추가할 때도 주소를 `lat`·`lng`로 바꿔 넣으면 지도에 뜹니다
+(예: `maps geocode '<주소>' --country KR`).
 
 `reservation_url`·`discount_url`은 **선택 필드**입니다. 주최 측 공식 예매처·공지·지자체 페이지에서 실제로 확인된 URL만 넣고, 확인되지 않았으면 필드를 넣지 않습니다(빈 문자열도 넣지 않음).
 `reservation_label`·`discount_label`이 없으면 각각 `예약하기`·`할인·사전등록`으로 표시됩니다.
@@ -104,6 +112,73 @@ python3 -m http.server 8000
 - 화면이 데이터를 불러올 때, 실제 오늘(`Asia/Seoul`) 기준으로 `end_date < 오늘`이거나 `popups.json`에서 이미 빠진 찜은 `localStorage`에서 **영구 삭제**하고 저장합니다. 정리된 개수가 있으면 토스트로 한 번 알려 줍니다(당일까지는 남김).
 - **기준일 미리보기**(`?d=YYYY-MM-DD`) 중에는 저장된 찜을 지우지 않습니다. 미리보기 날짜 기준으로 이미 끝난 찜은 패널에서만 숨기고, `오늘로 되돌리기`를 누르면 다시 보입니다. 이때 숨긴 개수를 패널 상단에 안내합니다.
 - 따라서 미래 날짜로 미리 본다고 해서 찜이 사라지지 않고, 시간이 실제로 지나 종료된 찜만 정리됩니다.
+
+## 코스 링크 공유 (`?wish=`)
+
+- 찜 목록 드로어 아래 **🔗 코스 링크 공유**를 누르면 지금 찜한 ID를 `?wish=id1,id2,...`로 묶어 클립보드에 복사합니다.
+  이때 **주소에 찜이 담기므로** 브라우저 저장소를 지워도 링크는 살아 있습니다.
+- 누군가 `?wish=...` 링크로 들어오면 목록 상단에 **“공유받은 코스 N곳 보는 중”** 배너가 뜨고,
+  그 항목들만 골라서 보여 줍니다. 배너에는 **내 찜에 모두 담기**와 **전체 목록 보기** 버튼이 있습니다.
+- **받은 사람의 기존 찜(localStorage)은 건드리지 않습니다.** 공유 코스는 주소에서만 읽고,
+  “내 찜에 모두 담기”를 눌렀을 때만 내 찜 목록에 합칩니다.
+- `?d=YYYY-MM-DD` 기준일과 함께 쓸 수 있습니다(예: `?wish=a,b&d=2026-12-20`).
+  공유받은 항목 중 기간이 지난 곳은 배너에 “기간이 지난 N곳은 빠졌어요”로 알리고 목록에서 뺍니다.
+- 공유 코스를 보고 있는 동안에도 분류·지역·무료·검색 필터는 그 코스 안에서 그대로 동작합니다.
+
+## 무료 입장만 필터
+
+툴바 검색창 옆 **무료 입장만** 칩은 `admission` 문장을 읽어 무료로 들어갈 수 있는 곳만 남깁니다.
+분류·지역·상태 배지·검색·기준일·공유 코스와 모두 조합되고, 칩 옆 숫자는 지금 조건에서 무료인 곳의 개수입니다.
+
+판별 규칙 (2026-12-07 기준 84건 중 57건이 무료):
+
+- `무료`, `입장료 없음`, `사전등록 시 무료`, `마을 입장 무료`처럼 **일반 방문자가 무료로 들어갈 수 있는 조건**이 있으면 무료로 봅니다.
+- `유료 — …`로 시작하거나, 금액만 적혀 있고 무료 조건이 없으면 제외: `미공개`(금액 미확인), `입장권 별도`(시설 입장권을 따로 사는 경우), `프로그램별 상이`.
+- `미취학·만 N세 미만·초등학생 이하·청소년·65세 이상·장애인·국가유공자·기초수급·바이어·프레스·보호자` 같은 **자격 제한 무료만** 있는 문장은 무료로 보지 않습니다
+  (예: `성인 20,000원 · 만 3세 미만 무료`는 유료).
+- 조건이 바뀌면 판별이 어긋날 수 있으니 `admission`에 무료 조건과 요금을 함께 적어 두는 것이 좋습니다.
+
+## 지도 보기 (Leaflet + OpenStreetMap)
+
+- 목록 위 **🗺️ 지도 보기 / ☰ 리스트 보기**로 전환합니다. 지도는 **Leaflet 1.9.4 CDN + OpenStreetMap 타일**이라 API 키나 결제가 필요 없습니다.
+- 지도에는 지금 필터링된 항목만 핀으로 찍히고, 핀을 누르면 **제목·기간·상태(진행중/오픈 예정·D-day)·장소·입장료**와 **예약/공식/지도** 링크가 팝업으로 뜹니다.
+- 여러 곳을 보면 핀이 모두 들어오도록 자동으로 화면을 맞춥니다(최대 배율 15).
+- `lat`·`lng`가 없는 항목은 오류 없이 건너뛰고, 지도 위에 **“좌표가 없어 지도에 못 올린 N곳”** 안내를 띄웁니다. 목록에는 그대로 나옵니다.
+- Leaflet 스크립트는 지도를 처음 열 때 한 번만 불러오므로, 리스트만 보는 방문자는 추가 다운로드가 없습니다.
+
+## 근처 숙소 제휴 슬롯 · 방문자 추적 설정
+
+설정은 모두 `index.html`의 `<script>` 맨 위 두 객체에 모아 두었습니다. **값만 바꾸면 동작합니다.**
+
+```js
+var ANALYTICS_CONFIG = {
+  ga4Id: "",            // 예: "G-XXXXXXXXXX" — 채우면 gtag.js를 자동 로드
+  cloudflareToken: "",  // Cloudflare Web Analytics 토큰 — 채우면 beacon.js 자동 로드
+  debug: false           // true면 콘솔 + window.__popupRadarEvents에 이벤트 기록
+};
+
+var AFFILIATE_CONFIG = {
+  enabled: true,
+  label: "🏨 근처 숙소 보기",
+  affiliateId: "",       // 제휴 파트너 ID. {aid} 자리에 들어가고, 비면 URL에서 빠집니다
+  urlTemplate: "https://search.naver.com/search.naver?query={query}",
+  queryTemplate: "{region} 숙소 {checkin}~{checkout}",
+  stayNights: 1,
+  regions: { "전국·지방": true }   // 숙소 버튼을 붙일 지역 묶음
+};
+```
+
+- **숙소 버튼**: `지역` 묶음이 `전국·지방`인 카드(수도권 밖 1박 거리 축제 중심)에 **🏨 근처 숙소 보기**가 전체 폭 버튼으로 붙습니다.
+  기본값은 `지역명 + 축제 첫날 체크인~1박` 검색을 네이버 검색으로 여는 **안전한 일반 링크**이고, `rel="sponsored"`가 달려 있습니다.
+- **제휴 연결**: 아고다·야놀자·마이리얼트립 등의 제휴 ID가 생기면 `affiliateId`를 채우고 `urlTemplate`을 파트너 링크로 바꾸면 됩니다.
+  치환자는 `{query}` `{region}` `{place}` `{title}` `{checkin}` `{checkout}` `{aid}`이고, `{checkin}`/`{checkout}`은 `YYYY-MM-DD`입니다.
+  예: `https://www.agoda.com/search?textToSearch={query}&checkIn={checkin}&checkOut={checkout}&aid={aid}`
+- **이벤트 이름**: `page_view`, `filter_group`, `filter_area`, `filter_status`, `filter_char_anime`, `filter_free`, `sort_change`, `search`,
+  `date_change`, `view_change`, `wish_add`, `wish_remove`, `copy_wish_list`, `clear_wish_list`, `share_course_link`, `share_save_all`, `share_exit`,
+  `click_reservation`, `click_discount`, `click_official`, `click_map`, `click_accommodation`, `copy_address`.
+  클릭 이벤트에는 `id`(항목 id)와 `source`(card/wish/map)가 함께 실립니다.
+- 값이 비어 있어도 이벤트는 `window.__popupRadarEvents`(최근 100개)에 쌓여서, 브라우저 콘솔에서 `__popupRadarEvents`로 바로 확인할 수 있습니다.
+- **Cloudflare Web Analytics는 페이지뷰만 집계하고 커스텀 이벤트를 받지 않습니다.** 클릭·필터 이벤트는 GA4(`ga4Id`)로 보냅니다.
 
 ## 상단 배지 필터 · 기준일 미리보기
 
