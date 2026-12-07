@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>서울 팝업 레이더 — 팝업·마켓·빛 축제 + 전국 지역축제</title>
-<meta name="description" content="성수·용산·명동·광화문·여의도·잠실에서 지금 열려 있는 서울 팝업, 크리스마스 마켓, 백화점 연말 이벤트, 빛 축제에 전국 주요 지역축제까지 마감 임박순으로 모았습니다. 분류·지역 필터와 지도·주소 복사까지 한 번에. 기간이 끝난 곳은 매일 자정에 자동으로 사라집니다.">
+<meta name="description" content="성수·용산·명동·광화문·여의도·잠실·홍대에서 지금 열려 있는 서울 팝업, 크리스마스 마켓, 백화점 연말 이벤트, 빛 축제에 전국 주요 지역축제까지 마감 임박순으로 모았습니다. 캐릭터·애니 필터와 분류·지역 필터, 지도·주소 복사까지 한 번에. 기간이 끝난 곳은 매일 자정에 자동으로 사라집니다.">
 <meta property="og:title" content="서울 팝업 레이더 — 12월 팝업·마켓·백화점 이벤트 + 전국 지역축제">
 <meta property="og:description" content="끝나면 사라지는 서울 팝업·크리스마스 마켓·빛 축제, 그리고 겨울에 열리는 전국 지역축제. 분류와 지역으로 골라 보고, 지도로 바로 이동하세요.">
 <meta name="theme-color" content="#fbf7f0">
@@ -74,6 +74,9 @@
   .chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;white-space:nowrap;cursor:pointer;transition:.16s ease;color:var(--ink-2)}
   .chip:hover{border-color:#d8cdbd;transform:translateY(-1px)}
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip.chip-char{border-color:#efd7f0;background:#fdf5ff}
+  .chip.chip-char:hover{border-color:#dfb8e4}
+  .chip-char[aria-pressed="true"]{background:#8a2f8f;border-color:#8a2f8f}
   .chip .n{opacity:.55;font-weight:600;margin-left:4px;font-size:11.5px}
   .chip[aria-pressed="true"] .n{opacity:.75}
   .fgroup.farea .chip{padding:7px 12px;font-size:13px;background:rgba(255,255,255,.8)}
@@ -147,6 +150,8 @@
   .dday.today{background:#fff;color:var(--accent);border:1px solid #f6c8bd}
   .dday.soon{background:#e8effd;color:#20407c;border:1px solid #c6d7f7;backdrop-filter:none}
   .cat{flex:0 0 auto;background:rgba(255,255,255,.94);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;backdrop-filter:blur(6px);white-space:nowrap}
+  .badges .br{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
+  .cat.cat-char{background:rgba(255,246,255,.96);color:#8a2f8f;border:1px solid rgba(214,160,222,.75)}
   .cat.cat-popup{color:#b9361f}
   .cat.cat-market{color:#0c6b52}
   .cat.cat-dept{color:#5b3f91}
@@ -242,7 +247,7 @@
   <div class="wrap">
     <div class="brandline"><span class="dot"></span>SEOUL POPUP RADAR</div>
     <h1>끝나면 <span class="accent">사라지는</span><br>서울 팝업 레이더</h1>
-    <p class="lede">성수·용산·명동·광화문·여의도·잠실에서 <strong>지금 문을 연 팝업, 크리스마스 마켓, 백화점 연말 연출, 빛 축제, 겨울 체험</strong>까지 한 번에 모았어요. 여기에 <strong>서울·수도권·전국의 겨울 지역축제</strong>와 <strong>삼성동 코엑스에서 열리는 박람회·팝업 일정</strong>도 함께 담았습니다 — 빙어·송어 잡기부터 곶감·숭어·치즈 같은 로컬 먹거리 축제, 해맞이·제야 행사, 코엑스 전시회 입장료까지요. 열려 있는 곳은 <strong>진행중 · 종료 D-day</strong>로, 아직 열지 않은 곳은 <strong>오픈 예정 · 오픈 D-day</strong>로 구분해 보여 주고, 기간이 지난 항목은 매일 자정에 자동으로 내려갑니다.</p>
+    <p class="lede">성수·용산·명동·광화문·여의도·잠실에서 <strong>지금 문을 연 팝업, 크리스마스 마켓, 백화점 연말 연출, 빛 축제, 겨울 체험</strong>까지 한 번에 모았어요. 여기에 <strong>서울·수도권·전국의 겨울 지역축제</strong>와 <strong>삼성동 코엑스에서 열리는 박람회·팝업 일정</strong>도 함께 담았습니다 — 빙어·송어 잡기부터 곶감·숭어·치즈 같은 로컬 먹거리 축제, 해맞이·제야 행사, 코엑스 전시회 입장료까지요. <strong>캐릭터·애니</strong> 칩을 누르면 리락쿠마·주술회전·치이카와처럼 캐릭터·애니 IP로 여는 팝업·전시만 따로 모아 볼 수도 있습니다. 열려 있는 곳은 <strong>진행중 · 종료 D-day</strong>로, 아직 열지 않은 곳은 <strong>오픈 예정 · 오픈 D-day</strong>로 구분해 보여 주고, 기간이 지난 항목은 매일 자정에 자동으로 내려갑니다.</p>
     <div class="statline" id="statline" aria-live="polite">
       <span class="stat">불러오는 중…</span>
     </div>
@@ -285,7 +290,8 @@
       <div class="col">
         <div class="em">🧭</div>
         <h3>분류 · 지역으로 골라 보기</h3>
-        <p>위쪽 <b>분류</b> 칩(팝업 / 크리스마스·마켓 / 백화점·쇼핑몰 / 전시·볼거리 / 지역축제)과 <b>지역</b> 칩(서울 동네별 + 수도권·경기 + 전국·지방)을 함께 걸 수 있어요. 칩 옆 숫자는 지금 조건에서 실제로 볼 수 있는 개수입니다.</p>
+        <p>위쪽 <b>분류</b> 칩(팝업 / 크리스마스·마켓 / 백화점·쇼핑몰 / 전시·볼거리 / 지역축제 / 캐릭터·애니)과 <b>지역</b> 칩(서울 동네별 + 수도권·경기 + 전국·지방)을 함께 걸 수 있어요. 칩 옆 숫자는 지금 조건에서 실제로 볼 수 있는 개수입니다.</p>
+        <p style="margin-top:8px"><b>캐릭터·애니</b> 칩은 분류와 따로 걸리는 교차 필터예요. 치이카와·짱구·슬램덩크·주술회전처럼 원래 분류가 팝업이나 전시인 항목도 이 칩을 누르면 한 번에 모여요. 같은 항목이 <b>팝업</b> 칩에서도 그대로 보입니다.</p>
       </div>
       <div class="col">
         <div class="em">⏳</div>
@@ -331,6 +337,10 @@
         <p>12/17~31 DDP 222m 외벽이 미디어파사드로 변신해요. 30분마다 작품이 바뀌고 12/31에는 카운트다운과 불꽃쇼가 열립니다. 12/29~1/1 서울콘도 같은 자리에서 열려요.</p>
       </div>
       <div class="grow">
+        <div class="gname">홍대·마포<span>HONGDAE</span></div>
+        <p>AK플라자 홍대 2~4층에 캐릭터 팝업이 층별로 겹쳐 있어요. 12/11부터 2층에 산엑스 유니버스(리락쿠마·스밋코구라시)가 열리고, 3층은 하이큐×리락쿠마(12/3~2027/1/13), 4층은 주술회전 팝업(12/5~12/27)이 이어져요. 걸어서 10분 안쪽 LC타워 지하 3층 덕스에서는 주술회전展(12/4~2027/2/28)이 열리고, 상상마당 1층 매니어리틀(12/20까지)까지 한나절에 묶어 돌 수 있어요.</p>
+      </div>
+      <div class="grow">
         <div class="gname">수도권·경기<span>GYEONGGI · INCHEON</span></div>
         <p>서울에서 한 시간 안팎이면 닿는 겨울 축제예요. 양평 수미마을(12/5~)과 포천 백운계곡(12/24~)에서 빙어·송어를 잡고 눈썰매를 탈 수 있고, 인천 상상플랫폼에서는 12/20까지 금·토·일만 빈티지 크리스마스 마켓을 열어요. 용인 한국민속촌은 1/24까지 정령 테마 겨울 축제예요.</p>
       </div>
@@ -360,8 +370,9 @@
 
   var KST = "Asia/Seoul";
 
-  var GROUPS = ["전체", "팝업", "크리스마스·마켓", "백화점·쇼핑몰", "전시·볼거리", "지역축제"];
-  var AREAS  = ["전체", "성수·뚝섬", "용산·한남", "명동·광화문", "여의도", "잠실·강남", "동대문", "강서·마곡", "수도권·경기", "전국·지방"];
+  var GROUPS = ["전체", "팝업", "크리스마스·마켓", "백화점·쇼핑몰", "전시·볼거리", "지역축제", "캐릭터·애니"];
+  var AREAS  = ["전체", "성수·뚝섬", "용산·한남", "명동·광화문", "여의도", "잠실·강남", "동대문", "홍대·마포", "강서·마곡", "수도권·경기", "전국·지방"];
+  var CHAR_GROUP = "캐릭터·애니";
 
   var GROUP_OF = {
     "팝업": "팝업",
@@ -379,6 +390,7 @@
     "여의도": "여의도",
     "잠실": "잠실·강남", "삼성동": "잠실·강남", "강남": "잠실·강남", "코엑스": "잠실·강남",
     "동대문": "동대문",
+    "홍대": "홍대·마포", "마포": "홍대·마포", "상수": "홍대·마포", "합정": "홍대·마포",
     "마곡": "강서·마곡",
     // 수도권
     "인천": "수도권·경기", "경기": "수도권·경기", "수원": "수도권·경기", "용인": "수도권·경기",
@@ -447,6 +459,21 @@
   function groupOf(p) { return GROUP_OF[p.category] || "전시·볼거리"; }
   function areaOf(p) { return AREA_OF[p.area] || "전국·지방"; }
   function catKey(p) { return CAT_KEY[p.category] || "popup"; }
+  // 캐릭터·애니는 다른 카테고리와 겹쳐서 걸리는 교차 태그다.
+  function isCharAnime(p) {
+    if (!p) return false;
+    if (p.character_anime === true) return true;
+    var tags = p.tags || [];
+    for (var i = 0; i < tags.length; i++) {
+      if (tags[i] === CHAR_GROUP) return true;
+    }
+    return false;
+  }
+  function inGroup(p, g) {
+    if (g === "전체") return true;
+    if (g === CHAR_GROUP) return isCharAnime(p);
+    return groupOf(p) === g;
+  }
 
   function naverUrl(p) {
     return "https://map.naver.com/p/search/" + encodeURIComponent(p.place + " " + p.address);
@@ -479,7 +506,7 @@
   function buildChips() {
     var catWrap = document.getElementById("catChips");
     catWrap.innerHTML = GROUPS.map(function (g) {
-      return '<button class="chip" type="button" data-group="' + esc(g) + '" aria-pressed="' +
+      return '<button class="chip' + (g === CHAR_GROUP ? " chip-char" : "") + '" type="button" data-group="' + esc(g) + '" aria-pressed="' +
         String(g === state.group) + '">' + esc(g) +
         '<span class="n" data-cat-count="' + esc(g) + '"></span></button>';
     }).join("");
@@ -569,7 +596,10 @@
         '<div class="badges"><div class="bl"><span class="' + stCls + '">' +
           '<span class="st-dot"></span>' + stText + '</span>' +
           '<span class="' + badgeCls + '" title="' + esc(badgeTip) + '">' + badgeText + '</span></div>' +
-          '<span class="cat cat-' + esc(ck) + '">' + esc(cat) + '</span></div>' +
+          '<div class="br">' +
+            '<span class="cat cat-' + esc(ck) + '">' + esc(cat) + '</span>' +
+            (isCharAnime(p) ? '<span class="cat cat-char">' + esc(CHAR_GROUP) + '</span>' : '') +
+          '</div></div>' +
         credit +
       '</div>' +
       '<div class="body">' +
@@ -614,14 +644,14 @@
     });
     var catCounts = { "전체": baseForCat.length };
     GROUPS.slice(1).forEach(function (g) {
-      catCounts[g] = baseForCat.filter(function (p) { return groupOf(p) === g; }).length;
+      catCounts[g] = baseForCat.filter(function (p) { return inGroup(p, g); }).length;
     });
     document.querySelectorAll("[data-cat-count]").forEach(function (el) {
       el.textContent = catCounts[el.getAttribute("data-cat-count")] || 0;
     });
 
     var baseForArea = live.filter(function (p) {
-      return state.group === "전체" || groupOf(p) === state.group;
+      return inGroup(p, state.group);
     });
     var areaCounts = { "전체": baseForArea.length };
     AREAS.slice(1).forEach(function (a) {
@@ -633,7 +663,7 @@
 
     var q = state.q.trim().toLowerCase();
     var list = live.filter(function (p) {
-      if (state.group !== "전체" && groupOf(p) !== state.group) return false;
+      if (!inGroup(p, state.group)) return false;
       if (state.area !== "전체" && areaOf(p) !== state.area) return false;
       if (!q) return true;
       var hay = [p.title, p.place, p.address, p.summary, p.area, p.category,
@@ -653,11 +683,13 @@
     }).length;
     var soon = live.filter(function (p) { return p.start_date > today; }).length;
     var openNow = live.length - soon;
+    var charCount = live.filter(isCharAnime).length;
     var stat = document.getElementById("statline");
     stat.innerHTML =
       '<span class="stat">지금 열려 있는 곳 <b>' + openNow + '곳</b></span>' +
       '<span class="stat soon">오픈 예정 <b>' + soon + '곳</b></span>' +
       '<span class="stat urgent">종료 D-3 이내 <b>' + urgent + '곳</b></span>' +
+      '<span class="stat">캐릭터·애니 <b>' + charCount + '곳</b></span>' +
       '<span class="stat">기준일 <b>' + today.replace(/-/g, ".") + '</b></span>' +
       '<span class="stat hide-sm">매일 자정 자동 정리</span>';
 
