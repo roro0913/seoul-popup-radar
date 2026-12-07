@@ -54,6 +54,32 @@
   .stat b{color:var(--ink);font-weight:800}
   .stat.urgent{background:var(--accent-soft);border-color:#f6c8bd;color:#a8301b}
   .stat.soon{background:#eaf1ff;border-color:#c6d7f7;color:#24437f}
+  .stat[hidden]{display:none!important}
+  .statline{position:relative}
+  .stat-btn{cursor:pointer;transition:transform .14s ease, background .14s ease, border-color .14s ease, color .14s ease}
+  .stat-btn:hover{border-color:#d8cdbd;transform:translateY(-1px)}
+  .stat-btn:active{transform:scale(.97)}
+  .stat-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .stat-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 8px 18px -12px rgba(29,26,23,.85)}
+  .stat-btn[aria-pressed="true"] b{color:#fff}
+  .stat.soon[aria-pressed="true"]{background:#24437f;border-color:#24437f}
+  .stat.urgent[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+  .stat-date{display:inline-flex;align-items:center;gap:6px}
+  .stat-date.preview{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 20px -12px rgba(232,70,43,.9)}
+  .stat-date.preview b{color:#fff}
+  .stat-dim{background:#f3eee5;border-color:#e4dbcc;color:var(--ink-3);font-weight:600}
+  .stat-reset{border:1px solid #f6c8bd;background:#fff;color:#a8301b;cursor:pointer}
+  .stat-reset:hover{background:var(--accent-soft)}
+  .datepop{position:absolute;top:calc(100% + 10px);left:0;z-index:60;display:flex;flex-direction:column;gap:9px;min-width:252px;max-width:calc(100vw - 40px);padding:13px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 44px -22px rgba(29,26,23,.5)}
+  .datepop[hidden]{display:none}
+  .datepop label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.05em;color:var(--ink-3)}
+  .datepop label span{font-weight:700;letter-spacing:0;color:#a89c8d}
+  .datepop input[type=date]{font:inherit;font-size:14.5px;font-weight:800;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#faf6ef;color:var(--ink);min-height:42px}
+  .datepop input[type=date]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .datepop .row{display:flex;gap:6px}
+  .datepop .row button{flex:1;padding:9px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:12.8px;font-weight:800;cursor:pointer;color:var(--ink-2)}
+  .datepop .row button:hover{background:#faf6ef}
+  .datepop .hint{margin:0;font-size:11.5px;line-height:1.5;color:var(--ink-3);word-break:keep-all}
 
   /* ---------- toolbar ---------- */
   .toolbar{position:sticky;top:0;z-index:30;margin-top:22px;padding:11px 0;background:linear-gradient(180deg, rgba(251,247,240,.97), rgba(251,247,240,.9));backdrop-filter:blur(10px);border-bottom:1px solid rgba(233,225,213,.7)}
@@ -248,8 +274,24 @@
     <div class="brandline"><span class="dot"></span>SEOUL POPUP RADAR</div>
     <h1>끝나면 <span class="accent">사라지는</span><br>서울 팝업 레이더</h1>
     <p class="lede">성수·용산·명동·광화문·여의도·잠실에서 <strong>지금 문을 연 팝업, 크리스마스 마켓, 백화점 연말 연출, 빛 축제, 겨울 체험</strong>까지 한 번에 모았어요. 여기에 <strong>서울·수도권·전국의 겨울 지역축제</strong>와 <strong>삼성동 코엑스에서 열리는 박람회·팝업 일정</strong>도 함께 담았습니다 — 빙어·송어 잡기부터 곶감·숭어·치즈 같은 로컬 먹거리 축제, 해맞이·제야 행사, 코엑스 전시회 입장료까지요. <strong>캐릭터·애니</strong> 칩을 누르면 리락쿠마·주술회전·치이카와처럼 캐릭터·애니 IP로 여는 팝업·전시만 따로 모아 볼 수도 있습니다. 열려 있는 곳은 <strong>진행중 · 종료 D-day</strong>로, 아직 열지 않은 곳은 <strong>오픈 예정 · 오픈 D-day</strong>로 구분해 보여 주고, 기간이 지난 항목은 매일 자정에 자동으로 내려갑니다.</p>
-    <div class="statline" id="statline" aria-live="polite">
-      <span class="stat">불러오는 중…</span>
+    <div class="statline" id="statline">
+      <button class="stat stat-btn" type="button" data-status="live" aria-pressed="false" title="지금 기준일 기준으로 문을 연 곳만 보기">지금 열려 있는 곳 <b id="statLive">—</b></button>
+      <button class="stat soon stat-btn" type="button" data-status="soon" aria-pressed="false" title="아직 열지 않은 곳만 보기">오픈 예정 <b id="statSoon">—</b></button>
+      <button class="stat urgent stat-btn" type="button" data-status="ending3" aria-pressed="false" title="3일 안에 끝나는 곳만 보기">종료 D-3 이내 <b id="statUrgent">—</b></button>
+      <button class="stat stat-btn" type="button" data-char-toggle aria-pressed="false" title="캐릭터·애니 IP 팝업만 보기">캐릭터·애니 <b id="statChar">—</b></button>
+      <button class="stat stat-date" type="button" id="refDateBtn" aria-haspopup="dialog" aria-expanded="false" title="기준일을 바꿔 그날 기준으로 미리 보기">📅 기준일 <b id="statDate">—</b></button>
+      <button class="stat stat-reset" type="button" id="refDateReset" hidden>오늘로 되돌리기</button>
+      <span class="stat stat-dim" id="statHidden" hidden>이미 끝나 숨김 <b>0곳</b></span>
+      <span class="stat hide-sm">매일 자정 자동 정리</span>
+      <div class="datepop" id="datePop" role="dialog" aria-modal="false" aria-label="기준일 변경" hidden>
+        <label for="refDateInput">기준일 미리보기 <span>Asia/Seoul</span></label>
+        <input type="date" id="refDateInput" inputmode="numeric" aria-label="기준일 선택">
+        <div class="row">
+          <button type="button" id="dateToday">오늘로 되돌리기</button>
+          <button type="button" id="dateClose">닫기</button>
+        </div>
+        <p class="hint">바꾼 날짜 기준으로 열려 있는 곳·오픈 예정·D-day와 개수가 다시 계산되고, 그날 이미 끝난 곳은 목록에서 빠집니다.</p>
+      </div>
     </div>
   </div>
 </header>
@@ -305,6 +347,7 @@
       </div>
     </div>
     <div class="prose">
+      <p><b>위쪽 배지도 눌러서 쓸 수 있어요.</b> <b>지금 열려 있는 곳</b>·<b>오픈 예정</b>·<b>종료 D-3 이내</b>·<b>캐릭터·애니</b> 배지를 누르면 그 조건에 맞는 곳만 남고, 한 번 더 누르면 풀립니다(아래 분류·지역·검색과 함께 걸립니다). <b>기준일</b> 배지를 누르면 다른 날짜를 골라 그날 기준으로 미리 볼 수 있어요 — 그날 이미 끝난 곳은 목록에서 빠지고, 진행중·오픈 예정 상태와 종료·오픈 D-day, 배지와 칩 숫자가 모두 그 날짜로 다시 계산됩니다. 오늘이 아닌 날짜를 보고 있을 때는 기준일 배지가 빨갛게 바뀌고 <b>오늘로 되돌리기</b> 버튼이 나타납니다.</p>
       <p><b>가는 법과 체크포인트</b>는 공식 페이지·보도자료·예매처·서울시 안내에 적힌 주소와 운영 시간을 기준으로 정리했고, 도보 시간은 지도 서비스의 경로 안내를 참고했습니다. 현장 운영은 바뀔 수 있으니 방문 전에 카드의 공식 링크를 한 번 더 확인해 주세요.</p>
       <p>백화점 외벽 영상이나 거리 빛 축제처럼 <b>예약 없이 길에서 보는 것</b>과, <b>사전예약이 있어야 들어가는 것</b>을 카드에서 구분해 두었습니다. 팝업은 보통 1~3주만 열고 닫아서 정리 글이 금방 낡는데, 이 목록은 <b>종료일이 지나면 자동으로 빠지도록</b> 만들어 그 문제를 줄였습니다.</p>
       <p>매일 자정 GitHub Actions가 <code>popups.json</code>에서 끝난 항목을 지우고 커밋하며, 화면에서도 같은 기준으로 한 번 더 걸러 냅니다.</p>
@@ -425,7 +468,7 @@
     "지역축제": "🎉"
   };
 
-  var state = { group: "전체", area: "전체", sort: "ending", q: "" };
+  var state = { group: "전체", area: "전체", status: "all", sort: "ending", q: "", refDate: null };
   var DATA = null;
 
   function todayKST() {
@@ -441,8 +484,32 @@
     return Math.round((Date.parse(b + "T00:00:00+09:00") - Date.parse(a + "T00:00:00+09:00")) / 86400000);
   }
   function fmtDateFull(s) {
-    var d = new Date(s + "T00:00:00+09:00");
-    return d.getFullYear() + ". " + (d.getMonth() + 1) + ". " + d.getDate();
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s == null ? "" : s));
+    if (!m) return String(s == null ? "" : s);
+    return m[1] + ". " + Number(m[2]) + ". " + Number(m[3]);
+  }
+  function fmtDateDot(s) { return String(s).replace(/-/g, "."); }
+  function normDate(v) {
+    if (!v || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+    return isNaN(Date.parse(v + "T00:00:00+09:00")) ? null : v;
+  }
+  // 기준일 — 기본은 오늘(Asia/Seoul), 사용자가 다른 날짜를 고르면 그 날짜로 미리보기
+  function refDate() { return state.refDate || todayKST(); }
+  function isPreview() { return !!state.refDate && state.refDate !== todayKST(); }
+  function statusOf(p, ref) {
+    if (p.start_date > ref) return "soon";
+    if (p.end_date < ref) return "ended";
+    return "live";
+  }
+  function isEnding3(p, ref) {
+    var d = dayDiff(ref, p.end_date);
+    return p.start_date <= ref && d >= 0 && d <= 3;
+  }
+  function matchStatus(p, ref) {
+    if (state.status === "live") return statusOf(p, ref) === "live";
+    if (state.status === "soon") return statusOf(p, ref) === "soon";
+    if (state.status === "ending3") return isEnding3(p, ref);
+    return true;
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -521,20 +588,30 @@
     catWrap.querySelectorAll("[data-group]").forEach(function (chip) {
       chip.addEventListener("click", function () {
         state.group = chip.getAttribute("data-group");
-        catWrap.querySelectorAll("[data-group]").forEach(function (c) {
-          c.setAttribute("aria-pressed", String(c === chip));
-        });
         render();
       });
     });
     areaWrap.querySelectorAll("[data-area]").forEach(function (chip) {
       chip.addEventListener("click", function () {
         state.area = chip.getAttribute("data-area");
-        areaWrap.querySelectorAll("[data-area]").forEach(function (c) {
-          c.setAttribute("aria-pressed", String(c === chip));
-        });
         render();
       });
+    });
+  }
+
+  // 칩·배지의 눌린 상태를 state 하나에서 맞춘다
+  function syncChips() {
+    document.querySelectorAll("[data-group]").forEach(function (c) {
+      c.setAttribute("aria-pressed", String(c.getAttribute("data-group") === state.group));
+    });
+    document.querySelectorAll("[data-area]").forEach(function (c) {
+      c.setAttribute("aria-pressed", String(c.getAttribute("data-area") === state.area));
+    });
+    document.querySelectorAll("[data-status]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-status") === state.status));
+    });
+    document.querySelectorAll("[data-char-toggle]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(state.group === CHAR_GROUP));
     });
   }
 
@@ -630,16 +707,25 @@
   }
 
   /* ---------- render ---------- */
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
   function render() {
     if (!DATA) return;
-    var today = todayKST();
+    var ref = refDate();
     var all = DATA.popups || [];
 
-    // 이중 안전장치: 종료일이 지난 항목은 화면에서도 제외
-    var live = all.filter(function (p) { return dayDiff(today, p.end_date) >= 0; });
+    // 기준일보다 먼저 끝난 항목은 화면에서 제외
+    var live = all.filter(function (p) { return dayDiff(ref, p.end_date) >= 0; });
+    var hiddenCount = all.length - live.length;
+
+    // 상태(지금 열림 / 오픈 예정 / 마감 임박) 필터를 칩 카운트에도 반영
+    var scoped = live.filter(function (p) { return matchStatus(p, ref); });
 
     // 칩 카운트 — 다른 축의 필터를 적용한 기준으로 센다
-    var baseForCat = live.filter(function (p) {
+    var baseForCat = scoped.filter(function (p) {
       return state.area === "전체" || areaOf(p) === state.area;
     });
     var catCounts = { "전체": baseForCat.length };
@@ -650,7 +736,7 @@
       el.textContent = catCounts[el.getAttribute("data-cat-count")] || 0;
     });
 
-    var baseForArea = live.filter(function (p) {
+    var baseForArea = scoped.filter(function (p) {
       return inGroup(p, state.group);
     });
     var areaCounts = { "전체": baseForArea.length };
@@ -665,6 +751,7 @@
     var list = live.filter(function (p) {
       if (!inGroup(p, state.group)) return false;
       if (state.area !== "전체" && areaOf(p) !== state.area) return false;
+      if (!matchStatus(p, ref)) return false;
       if (!q) return true;
       var hay = [p.title, p.place, p.address, p.summary, p.area, p.category,
                  (p.tags || []).join(" "), p.checkpoint].join(" ").toLowerCase();
@@ -677,32 +764,49 @@
       return d !== 0 ? d : a.start_date.localeCompare(b.start_date);
     });
 
-    // stats
-    var urgent = live.filter(function (p) {
-      return p.start_date <= today && dayDiff(today, p.end_date) <= 3;
-    }).length;
-    var soon = live.filter(function (p) { return p.start_date > today; }).length;
-    var openNow = live.length - soon;
+    // stats — 모두 기준일(ref) 기준으로 다시 센다
+    var openNow = live.filter(function (p) { return p.start_date <= ref; }).length;
+    var soon = live.filter(function (p) { return p.start_date > ref; }).length;
+    var urgent = live.filter(function (p) { return isEnding3(p, ref); }).length;
     var charCount = live.filter(isCharAnime).length;
-    var stat = document.getElementById("statline");
-    stat.innerHTML =
-      '<span class="stat">지금 열려 있는 곳 <b>' + openNow + '곳</b></span>' +
-      '<span class="stat soon">오픈 예정 <b>' + soon + '곳</b></span>' +
-      '<span class="stat urgent">종료 D-3 이내 <b>' + urgent + '곳</b></span>' +
-      '<span class="stat">캐릭터·애니 <b>' + charCount + '곳</b></span>' +
-      '<span class="stat">기준일 <b>' + today.replace(/-/g, ".") + '</b></span>' +
-      '<span class="stat hide-sm">매일 자정 자동 정리</span>';
+    setText("statLive", openNow + "곳");
+    setText("statSoon", soon + "곳");
+    setText("statUrgent", urgent + "곳");
+    setText("statChar", charCount + "곳");
+    setText("statDate", fmtDateDot(ref));
+
+    var preview = isPreview();
+    var dateBtn = document.getElementById("refDateBtn");
+    if (dateBtn) {
+      dateBtn.classList.toggle("preview", preview);
+      dateBtn.title = preview
+        ? "지금 " + fmtDateDot(ref) + " 기준으로 미리 보는 중이에요. 눌러서 바꾸거나 오늘로 되돌리기"
+        : "기준일을 바꿔 그날 기준으로 미리 보기";
+      dateBtn.setAttribute("aria-label", "기준일 " + fmtDateDot(ref) + (preview ? " (미리보기 중)" : "") + ". 눌러서 기준일 바꾸기");
+    }
+    var resetBtn = document.getElementById("refDateReset");
+    if (resetBtn) resetBtn.hidden = !preview;
+    var hiddenPill = document.getElementById("statHidden");
+    if (hiddenPill) {
+      hiddenPill.hidden = !preview;
+      hiddenPill.innerHTML = "이미 끝나 숨김 <b>" + hiddenCount + "곳</b>";
+    }
+
+    syncChips();
 
     var grid = document.getElementById("grid");
     var stateEl = document.getElementById("state");
 
     if (!list.length) {
       grid.innerHTML = "";
-      stateEl.innerHTML = '<div class="state"><div class="em">🧹</div><h3>조건에 맞는 곳이 없어요</h3><p>분류·지역 필터를 바꾸거나 검색어를 지워 보세요. 끝난 행사는 자동으로 내려갔을 수 있어요.</p></div>';
+      var why = preview
+        ? fmtDateDot(ref) + " 기준으로는 조건에 맞는 곳이 없어요. 기준일을 다른 날짜로 바꾸거나 ‘오늘로 되돌리기’를 눌러 보세요."
+        : "분류·지역·상태 필터를 바꾸거나 검색어를 지워 보세요. 끝난 행사는 자동으로 내려갔을 수 있어요.";
+      stateEl.innerHTML = '<div class="state"><div class="em">🧹</div><h3>조건에 맞는 곳이 없어요</h3><p>' + esc(why) + '</p></div>';
       return;
     }
     stateEl.innerHTML = "";
-    grid.innerHTML = list.map(function (p) { return cardHTML(p, today); }).join("");
+    grid.innerHTML = list.map(function (p) { return cardHTML(p, ref); }).join("");
   }
 
   // 주소 복사 (이벤트 위임)
@@ -734,6 +838,78 @@
   var qEl = document.getElementById("q");
   qEl.addEventListener("input", function () { state.q = qEl.value; render(); });
 
+  /* ---------- 상단 배지 필터 · 기준일 변경 ---------- */
+  var statline = document.getElementById("statline");
+  var datePop = document.getElementById("datePop");
+  var dateInput = document.getElementById("refDateInput");
+  var dateBtn = document.getElementById("refDateBtn");
+
+  function applyRefDate(v) {
+    var today = todayKST();
+    var next = normDate(v);
+    state.refDate = (!next || next === today) ? null : next;
+    render();
+    toast(isPreview() ? fmtDateDot(refDate()) + " 기준으로 다시 계산했어요" : "오늘 기준으로 돌아왔어요");
+  }
+
+  function openDatePop() {
+    dateInput.value = refDate();
+    datePop.hidden = false;
+    if (dateBtn) dateBtn.setAttribute("aria-expanded", "true");
+    try {
+      if (dateInput.showPicker) dateInput.showPicker();
+      else dateInput.focus();
+    } catch (e) {
+      try { dateInput.focus(); } catch (e2) {}
+    }
+  }
+  function closeDatePop() {
+    datePop.hidden = true;
+    if (dateBtn) dateBtn.setAttribute("aria-expanded", "false");
+  }
+
+  statline.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.hasAttribute("data-status")) {
+      var s = b.getAttribute("data-status");
+      state.status = (state.status === s) ? "all" : s;
+      render();
+      return;
+    }
+    if (b.hasAttribute("data-char-toggle")) {
+      state.group = (state.group === CHAR_GROUP) ? "전체" : CHAR_GROUP;
+      render();
+      return;
+    }
+    if (b.id === "refDateBtn") {
+      if (datePop.hidden) openDatePop(); else closeDatePop();
+      return;
+    }
+    if (b.id === "refDateReset" || b.id === "dateToday") {
+      applyRefDate(null);
+      closeDatePop();
+      return;
+    }
+    if (b.id === "dateClose") closeDatePop();
+  });
+
+  dateInput.addEventListener("change", function () {
+    var v = normDate(dateInput.value);
+    if (!v) { toast("날짜를 다시 골라 주세요"); return; }
+    applyRefDate(v);
+  });
+
+  document.addEventListener("click", function (e) {
+    if (datePop.hidden) return;
+    if (datePop.contains(e.target) || e.target.closest("#refDateBtn") || e.target.closest("#refDateReset")) return;
+    closeDatePop();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !datePop.hidden) closeDatePop();
+  });
+
   buildChips();
 
   // load
@@ -749,7 +925,7 @@
       document.getElementById("grid").innerHTML = "";
       document.getElementById("state").innerHTML =
         '<div class="state"><div class="em">📡</div><h3>목록을 불러오지 못했어요</h3><p>popups.json을 읽지 못했습니다. 로컬에서는 <code>python3 -m http.server</code>로 연 뒤 접속해 주세요. (' + esc(err.message) + ')</p></div>';
-      document.getElementById("statline").innerHTML = '<span class="stat">데이터 로드 실패</span>';
+      ["statLive", "statSoon", "statUrgent", "statChar"].forEach(function (id) { setText(id, "—"); });
     });
 })();
 </script>
