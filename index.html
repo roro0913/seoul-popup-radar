@@ -290,7 +290,7 @@
           <button type="button" id="dateToday">오늘로 되돌리기</button>
           <button type="button" id="dateClose">닫기</button>
         </div>
-        <p class="hint">바꾼 날짜 기준으로 열려 있는 곳·오픈 예정·D-day와 개수가 다시 계산되고, 그날 이미 끝난 곳은 목록에서 빠집니다.</p>
+        <p class="hint">바꾼 날짜 기준으로 열려 있는 곳·오픈 예정·D-day와 개수가 다시 계산되고, 그날 이미 끝난 곳은 목록에서 빠집니다. 주소에 날짜가 남아 새로고침·공유해도 그날 기준으로 열려요.</p>
       </div>
     </div>
   </div>
@@ -848,8 +848,26 @@
     var today = todayKST();
     var next = normDate(v);
     state.refDate = (!next || next === today) ? null : next;
+    syncDateUrl();
     render();
     toast(isPreview() ? fmtDateDot(refDate()) + " 기준으로 다시 계산했어요" : "오늘 기준으로 돌아왔어요");
+  }
+
+  // 기준일을 주소에도 남겨 새로고침·공유해도 그 날짜로 열리게(?d=YYYY-MM-DD)
+  function syncDateUrl() {
+    if (!window.history || !history.replaceState) return;
+    try {
+      var url = new URL(window.location.href);
+      if (state.refDate) url.searchParams.set("d", state.refDate);
+      else url.searchParams.delete("d");
+      history.replaceState(null, "", url.toString());
+    } catch (e) {}
+  }
+  function readDateFromUrl() {
+    try {
+      var v = normDate(new URLSearchParams(window.location.search).get("d"));
+      if (v && v !== todayKST()) state.refDate = v;
+    } catch (e) {}
   }
 
   function openDatePop() {
@@ -911,6 +929,7 @@
   });
 
   buildChips();
+  readDateFromUrl();
 
   // load
   fetch("popups.json?ts=" + Date.now(), { cache: "no-store" })
