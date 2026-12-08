@@ -156,7 +156,7 @@ python3 -m http.server 8000
 
 ```js
 var ANALYTICS_CONFIG = {
-  ga4Id: "",            // 예: "G-XXXXXXXXXX" — 채우면 gtag.js를 자동 로드
+  ga4Id: "G-W71THQHMQ8",  // 예: "G-XXXXXXXXXX" — 채우면 gtag.js를 자동 로드 (현재 GA4 연결됨)
   cloudflareToken: "",  // Cloudflare Web Analytics 토큰 — 채우면 beacon.js 자동 로드
   debug: false           // true면 콘솔 + window.__popupRadarEvents에 이벤트 기록
 };
