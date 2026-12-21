@@ -115,6 +115,12 @@
   .sort{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
   .sort button{border:0;background:transparent;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--ink-3);cursor:pointer;white-space:nowrap}
   .sort button[aria-pressed="true"]{background:#f1ebe1;color:var(--ink)}
+  /* 데스크톱: 툴바 오른쪽 영역을 2줄(검색+칩 / 정렬)로 접어 칩 줄이 덜 밀리게 */
+  @media (min-width:761px){
+    .tools{max-width:470px;flex-wrap:wrap;justify-content:flex-end}
+    .search input{width:180px}
+    .search input:focus{width:190px}
+  }
 
   /* ---------- grid ---------- */
   main{padding:26px 0 10px}
@@ -126,7 +132,7 @@
     .tools{width:100%;gap:6px;flex-wrap:wrap}
     .search{flex:1 1 100%;min-width:0}
     .search input, .search input:focus{width:100%;padding:9px 12px 9px 34px;font-size:13.5px}
-    .tools .chip-free{padding:7px 11px;font-size:12.5px}
+    .tools .chip-free, .tools .chip-deal{padding:7px 11px;font-size:12.5px}
     .sort{margin-left:auto}
     .sort button{padding:7px 9px;font-size:12.5px}
     .chip{padding:7px 12px;font-size:13px}
@@ -304,7 +310,7 @@
   .drawer-note[hidden]{display:none}
   .w-empty{padding:48px 20px;text-align:center;color:var(--ink-3)}
   .w-empty .em{font-size:32px;display:block;margin-bottom:8px}
-  .w-empty b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px}
+  .w-empty > b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px}
   .w-empty p{margin:0;font-size:12.8px;line-height:1.55;word-break:keep-all}
   .w-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
   .w-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 12px 11px;box-shadow:0 8px 18px -18px rgba(29,26,23,.4)}
@@ -384,6 +390,105 @@
   .leaflet-tile-pane{z-index:1}
   @media (max-width:760px){ #mapView{height:min(62vh,480px)} .viewswitch button{padding:7px 11px;font-size:12.5px} }
 
+  /* ---------- 예약·할인 필터 · 배지 · 강조 ---------- */
+  .chip-deal{border-style:solid;border-color:#f4c9bf;background:#fff6f3;color:#a8301b}
+  .chip-deal:hover{border-color:#eda795;background:#ffefe9}
+  .chip-deal[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip-deal[aria-pressed="true"] .n{opacity:.8}
+  .rq-badge{display:inline-flex;align-items:center;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;letter-spacing:.01em;line-height:1.55;white-space:nowrap;vertical-align:middle}
+  .rq-must{background:#fdeae5;color:#b0331c;border:1px solid #f4c0b3}
+  .rq-pre{background:#eaf1ff;color:#24437f;border:1px solid #c6d7f7}
+  .rq-free{background:#f3eee5;color:#7d746a;border:1px solid #e4dbcc}
+  .meta dd .rq-badge{margin-right:5px}
+  .deal-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px;padding:8px 10px;border:1px solid #f6d3c9;border-radius:12px;background:linear-gradient(180deg,#fff7f4,#fffdfb);font-size:11.5px;font-weight:800;color:#8a3320}
+  .deal-strip .ds-k{color:#b0331c;font-weight:900;letter-spacing:.01em}
+  .deal-strip .ds-disc{color:#0a6f3d;background:#e9f8ef;border:1px solid #b9e6c9;border-radius:999px;padding:1px 8px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .actions.deal{padding:8px;border:1px solid #f6d3c9;border-radius:14px;background:#fffaf8}
+
+  /* ---------- 찜 목록 탭 · 데이트 동선 ---------- */
+  .drawer-tabs{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fff}
+  .drawer-tabs button{flex:1 1 0;border:1px solid var(--line);background:#faf6ef;color:var(--ink-2);border-radius:11px;padding:9px 8px;font-size:12.8px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1.15;white-space:nowrap}
+  .drawer-tabs button:hover{border-color:#d8cdbd}
+  .drawer-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .drawer-tabs .n{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--accent-soft);color:#b0331c;font-size:11px;font-weight:900}
+  .drawer-tabs button[aria-pressed="true"] .n{background:rgba(255,255,255,.22);color:#fff}
+  .routebanner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:13px 16px;border:1px solid #f3c7bb;border-radius:16px;background:linear-gradient(180deg,#fff4ef,#fff);box-shadow:var(--shadow)}
+  .routebanner[hidden]{display:none}
+  .routebanner .em{font-size:20px;line-height:1}
+  .routebanner .txt{flex:1 1 230px;min-width:0;font-size:13.4px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+  .routebanner .txt b{color:var(--ink);font-weight:900}
+  .routebanner .txt .sub{font-size:12px;color:var(--ink-3)}
+  .routebanner .acts{display:flex;gap:6px;flex-wrap:wrap}
+  .routebanner .acts button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:800;color:var(--ink-2);cursor:pointer}
+  .routebanner .acts button:hover{background:#faf6ef}
+  .routebanner .acts button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .rt-head{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 8px 18px -18px rgba(29,26,23,.4)}
+  .rt-summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:13px;color:var(--ink-2);font-weight:700}
+  .rt-summary b{color:var(--ink);font-weight:900}
+  .rt-summary .rt-total{font-size:15px}
+  .rt-summary .rt-total b{color:var(--accent)}
+  .rt-note{margin:6px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink-3);word-break:keep-all}
+  .rt-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .rt-acts button{flex:1 1 auto;border:1px solid var(--line);background:#faf6ef;color:var(--ink-2);border-radius:10px;padding:9px 8px;font-size:12.3px;font-weight:800;cursor:pointer;line-height:1.15;white-space:nowrap}
+  .rt-acts button:hover{background:#f2ebe1;border-color:#d9cfc0}
+  .rt-acts button.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+  .rt-acts button.primary:hover{filter:brightness(1.15)}
+  .rt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .rt-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 11px 10px;box-shadow:0 8px 18px -18px rgba(29,26,23,.4)}
+  .rt-top{display:flex;align-items:flex-start;gap:8px}
+  .rt-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:900;box-shadow:0 4px 10px -6px rgba(232,70,43,.9)}
+  .rt-main{flex:1 1 auto;min-width:0}
+  .rt-main b{display:block;font-size:13.6px;line-height:1.35;letter-spacing:-.015em;word-break:keep-all}
+  .rt-sub{display:block;margin-top:2px;font-size:11.8px;color:var(--ink-3);font-weight:700;word-break:keep-all}
+  .rt-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .rt-badges .badge{border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800}
+  .rt-badges .b-live{background:#e9f8ef;color:#0a7a3f}
+  .rt-badges .b-soon{background:#eaf1ff;color:#24437f}
+  .rt-badges .b-hot{background:var(--accent-soft);color:#b0331c}
+  .rt-move{flex:0 0 auto;display:flex;flex-direction:column;gap:4px}
+  .rt-move button{width:28px;height:24px;border:1px solid var(--line);background:#faf6ef;color:var(--ink-2);border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;line-height:1}
+  .rt-move button:hover:not(:disabled){background:#f0e8dc;border-color:#d0c4b2}
+  .rt-move button:disabled{opacity:.32;cursor:default}
+  .rt-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .rt-nearby{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:700;color:var(--ink-3)}
+  .rt-nearby a{display:inline-flex;align-items:center;gap:3px;border:1px solid #e6dccd;background:#faf6ef;color:var(--ink-2);border-radius:8px;padding:4px 8px;font-size:11.3px;font-weight:800;text-decoration:none}
+  .rt-nearby a:hover{background:#f2ebe1}
+  .rt-nearby a.nv{color:#0a7a3f;border-color:#bfe4cf;background:#f2fbf6}
+  .rt-nearby a.kk{color:#5a4300;border-color:#f3e08a;background:#fffbea}
+  .rt-break{flex:1 1 100%;margin:0;padding:5px 8px;border-radius:8px;background:#fff8e6;color:#6b4c08;font-size:11.3px;font-weight:700;line-height:1.45;word-break:keep-all}
+  .rt-leg{display:flex;flex-direction:column;gap:5px;padding:2px 4px 2px 17px;position:relative}
+  .rt-leg::before{content:"";position:absolute;left:11px;top:0;bottom:0;border-left:2px dotted #e6c7be}
+  .rt-leg-line{font-size:11.8px;font-weight:800;color:var(--ink-2)}
+  .rt-leg-line b{color:var(--accent);font-weight:900}
+  .rt-leg-line span{color:var(--ink-3);font-weight:700}
+  .rt-leg-links{display:flex;gap:6px;flex-wrap:wrap}
+  .rt-leg-links a{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 9px;font-size:11.3px;font-weight:800;text-decoration:none;color:var(--ink-2)}
+  .rt-leg-links a:hover{background:#faf6ef;border-color:#d9cfc0}
+  .rt-leg-links a.nv{color:#0a7a3f;border-color:#bfe4cf}
+  .rt-leg-links a.kk{color:#5a4300;border-color:#f0dc7a}
+  .rt-empty{padding:26px 4px 10px;text-align:center;color:var(--ink-3)}
+  .rt-empty .em{font-size:30px;display:block;margin-bottom:6px}
+  .rt-empty > b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+  .rt-empty p{margin:0;font-size:12.5px;line-height:1.55;word-break:keep-all}
+  .rec-wrap{margin-top:18px;text-align:left}
+  .rec-head{font-size:12.5px;font-weight:900;color:var(--ink-2);margin:0 0 6px;letter-spacing:-.01em}
+  .rec-head span{display:block;font-size:11.5px;font-weight:700;color:var(--ink-3);margin-top:3px;line-height:1.5}
+  .rec-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;box-shadow:0 8px 18px -18px rgba(29,26,23,.4)}
+  .rec-t{display:flex;align-items:center;gap:6px;font-size:13.2px;font-weight:900;color:var(--ink);letter-spacing:-.015em}
+  .rec-m{font-size:11.6px;font-weight:700;color:var(--ink-3);margin:3px 0 0}
+  .rec-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:12.2px;color:var(--ink-2);font-weight:600}
+  .rec-list li{display:flex;gap:5px;align-items:baseline;word-break:keep-all}
+  .rec-list .n{flex:0 0 auto;color:var(--accent);font-weight:900;font-size:11.5px}
+  .rec-list .pl{color:var(--ink-3);font-weight:600;font-style:normal}
+  .rec-btn{margin-top:10px;width:100%;border:1px solid var(--accent);background:var(--accent-soft);color:#b0331c;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:900;cursor:pointer}
+  .rec-btn:hover{background:#fbdcd4}
+
+  .route-marker{background:none;border:0}
+  .route-marker span{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:900;border:2.5px solid #fff;box-shadow:0 4px 12px -4px rgba(29,26,23,.65);font-family:inherit}
+  .leaflet-popup-content .mp-step{margin:0 0 5px;font-size:11px;font-weight:900;color:var(--accent);letter-spacing:.02em}
+  .leaflet-popup-content .mp-a a.disc{background:#e9f8ef;border-color:#b9e6c9;color:#0a6f3d}
+
   .skel{height:330px;border-radius:var(--radius);background:linear-gradient(100deg,#f2ece1 30%,#faf6ef 50%,#f2ece1 70%);background-size:200% 100%;animation:sh 1.2s infinite}
   @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
@@ -435,6 +540,7 @@
         <input id="q" type="search" placeholder="이름·장소 검색" aria-label="팝업 이름이나 장소, 태그 검색">
       </div>
       <button class="chip chip-free" type="button" id="freeChip" aria-pressed="false" title="입장료 없이 들어갈 수 있는 곳만 보기">무료 입장만 <span class="n" id="freeCount">0</span></button>
+      <button class="chip chip-deal" type="button" id="dealChip" aria-pressed="false" title="예약·예매·할인·사전등록 등 혜택 정보가 있는 곳만 보기">🎟️ 예약·할인 <span class="n" id="dealCount">0</span></button>
       <div class="sort" role="group" aria-label="정렬">
         <button data-sort="ending" aria-pressed="true">마감 임박순</button>
         <button data-sort="opened" aria-pressed="false">최근 오픈순</button>
@@ -452,6 +558,7 @@
     </div>
   </div>
   <div class="sharebanner" id="shareBanner" hidden></div>
+  <div class="routebanner" id="routeBanner" hidden></div>
   <div class="grid" id="grid" aria-live="polite">
     <div class="skel"></div><div class="skel"></div><div class="skel"></div>
   </div>
@@ -486,6 +593,7 @@
       <p><b>하트로 찜해 두고 장바구니처럼 모아 보세요.</b> 카드의 <b>♡ 찜</b>을 누르면 오른쪽 아래 <b>🧺 찜 목록</b>에 담깁니다. 찜한 곳은 이 브라우저에 저장되어 새로고침·재방문해도 그대로 남고, 패널에서 기간·상태(기준일 반영)·장소·입장/예약·예약/할인/지도 링크를 한 번에 볼 수 있어요. <b>목록 복사</b>를 누르면 제목·기간·장소·링크가 정리된 글이 복사돼 카톡에 붙여넣기 좋습니다. <b>전체 비우기</b>는 두 번 눌러야 비워집니다. 기간이 끝난 찜은 실제 오늘 기준으로 자동으로 빠지고, 기준일 미리보기 중에는 저장된 찜을 지우지 않고 미리보기 날짜에 이미 끝난 것만 잠시 숨깁니다.</p>
       <p><b>위쪽 배지도 눌러서 쓸 수 있어요.</b> <b>지금 열려 있는 곳</b>·<b>오픈 예정</b>·<b>종료 D-3 이내</b>·<b>캐릭터·애니</b> 배지를 누르면 그 조건에 맞는 곳만 남고, 한 번 더 누르면 풀립니다(아래 분류·지역·검색과 함께 걸립니다). <b>기준일</b> 배지를 누르면 다른 날짜를 골라 그날 기준으로 미리 볼 수 있어요 — 그날 이미 끝난 곳은 목록에서 빠지고, 진행중·오픈 예정 상태와 종료·오픈 D-day, 배지와 칩 숫자가 모두 그 날짜로 다시 계산됩니다. 오늘이 아닌 날짜를 보고 있을 때는 기준일 배지가 빨갛게 바뀌고 <b>오늘로 되돌리기</b> 버튼이 나타납니다.</p>
       <p><b>무료 입장만</b> 칩을 켜면 입장료 없이 들어갈 수 있는 곳만 남습니다(사전등록·사전예약만 하면 무료인 곳 포함). 목록 위 <b>🗺️ 지도 보기</b>로 바꾸면 지금 걸러진 곳만 지도에 핀으로 찍히고, 핀을 누르면 기간·상태·장소·예약 링크가 뜹니다. 찜 목록 아래 <b>🔗 코스 링크 공유</b>를 누르면 찜한 코스를 링크 하나로 보낼 수 있고, 그 링크로 들어온 사람은 내 찜을 건드리지 않고 공유받은 코스만 따로 볼 수 있어요. 지방 축제 카드에는 <b>🏨 근처 숙소 보기</b> 버튼도 붙어 있습니다.</p>
+      <p><b>🎟️ 예약·할인</b> 칩을 켜면 예약·예매·할인·사전등록 정보가 있는 곳만 모입니다. 카드에는 <b>예약 필수</b>·<b>사전예약·예매</b> 배지와 할인 라벨이 붙어서 예약이 꼭 필요한 곳을 한눈에 구분할 수 있어요. <b>🧺 찜 목록</b> 드로어의 <b>🗓️ 데이트 동선</b> 탭에서는 찜한 곳을 가까운 순서로 자동 정렬하고(↑/↓로 순서 변경), 구간별 거리·예상 이동 시간·네이버·카카오 길찾기·근처 카페·맛집 링크를 한 번에 볼 수 있습니다. <b>🗺️ 지도에서 동선 보기</b>를 누르면 번호 마커와 점선 경로가 지도에 그려지고, 찜이 비어 있을 때는 <b>오늘의 추천 데이트 코스</b>를 한 번에 담아 바로 시작할 수 있어요.</p>
       <p><b>가는 법과 체크포인트</b>는 공식 페이지·보도자료·예매처·서울시 안내에 적힌 주소와 운영 시간을 기준으로 정리했고, 도보 시간은 지도 서비스의 경로 안내를 참고했습니다. 현장 운영은 바뀔 수 있으니 방문 전에 카드의 공식 링크를 한 번 더 확인해 주세요.</p>
       <p>백화점 외벽 영상이나 거리 빛 축제처럼 <b>예약 없이 길에서 보는 것</b>과, <b>사전예약이 있어야 들어가는 것</b>을 카드에서 구분해 두었습니다. 팝업은 보통 1~3주만 열고 닫아서 정리 글이 금방 낡는데, 이 목록은 <b>종료일이 지나면 자동으로 빠지도록</b> 만들어 그 문제를 줄였습니다.</p>
       <p>매일 자정 GitHub Actions가 <code>popups.json</code>에서 끝난 항목을 지우고 커밋하며, 화면에서도 같은 기준으로 한 번 더 걸러 냅니다.</p>
@@ -552,9 +660,14 @@
     <h2 id="wishTitle"><span aria-hidden="true">🧺</span> 찜 목록 <span class="n" id="wishCount">0</span></h2>
     <button class="drawer-close" type="button" id="cartClose" aria-label="찜 목록 닫기">✕</button>
   </div>
-  <div class="drawer-body">
+  <div class="drawer-tabs" role="tablist" aria-label="찜 목록 보기 방식">
+    <button type="button" id="tabWish" data-dtab="wish" aria-pressed="true">🧺 찜한 곳 <span class="n" id="tabWishN">0</span></button>
+    <button type="button" id="tabRoute" data-dtab="route" aria-pressed="false">🗓️ 데이트 동선</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
     <p class="drawer-note" id="wishNote" hidden></p>
     <div id="wishList"></div>
+    <div id="routePanel" hidden></div>
   </div>
   <div class="drawer-foot">
     <button class="btn-share" type="button" id="cartShare">🔗 코스 링크 공유</button>
@@ -651,7 +764,7 @@
     "지역축제": "🎉"
   };
 
-  var state = { group: "전체", area: "전체", status: "all", sort: "ending", q: "", refDate: null, freeOnly: false };
+  var state = { group: "전체", area: "전체", status: "all", sort: "ending", q: "", refDate: null, freeOnly: false, dealOnly: false };
   var DATA = null;
 
   // ?wish=id1,id2 로 들어온 공유 코스 (내 찜과는 별도로 다룬다)
@@ -661,6 +774,7 @@
   // 지도 보기 상태
   var viewMode = "list";
   var mapRuntime = { map: null, layer: null, loading: null };
+  var lastRenderedList = null;
 
   function todayKST() {
     try {
@@ -797,6 +911,51 @@
     return FREE_TEXT.test(t);
   }
 
+  /* ---------- 예약·할인/혜택 판별 · 예약 필수 배지 ---------- */
+  // '예약 없이' 같은 부정 구문은 지운 뒤 예약·예매·등록·신청 단어가 있는지 본다.
+  var DEAL_NEG_RE = /(예약\s*없이|예약\s*없음|예약\s*없는|사전\s*예약\s*공지\s*없음|사전\s*예약\s*안내\s*없음|사전\s*예매\s*없이|온라인\s*예약\s*없음|사전\s*신청\s*없음|현장\s*대기|현장\s*웨이팅)/g;
+  var DEAL_POS_RE = /(예약|예매|사전\s*등록|사전\s*신청)/;
+  var DEAL_DISC_RE = /(얼리버드|사전\s*등록\s*시|할인\s*예매|\d+%\s*할인)/;
+  var RES_MUST_RE = /(사전\s*예약\s*필수|예약\s*필수|사전\s*예약\s*제|사전\s*예약\s*자만|사전예약자만|예약자만\s*입장|예약\s*후\s*입장|현장\s*입장\s*불가|예약자\s*본인만)/;
+  var RES_FREE_RE = /(자유\s*(?:입장|관람|방문)|예약\s*없이|예약\s*없음|예약\s*없는|사전\s*예약\s*(?:공지|안내)\s*없음|현장\s*(?:입장|발권|구매|매표|방문|참여))/;
+
+  // 예약 링크·할인 링크가 있거나, 안내 문구에 예약·사전등록·할인·얼리버드 정보가 있는 항목.
+  // (없는 URL을 추측해 채우지 않고, 기존 데이터 필드만 판별한다)
+  function hasDeal(p) {
+    if (!p) return false;
+    if (p.reservation_url || p.discount_url) return true;
+    var res = String(p.reservation || "");
+    if (DEAL_POS_RE.test(res.replace(DEAL_NEG_RE, " "))) return true;
+    return DEAL_DISC_RE.test(String(p.admission || "") + " " + res);
+  }
+  // must = 예약 필수, pre = 사전예약·예매 안내 있음, free = 예약 없이 자유 입장, none = 확인 안 됨
+  function reserveLevel(p) {
+    if (!p) return "none";
+    var res = String(p.reservation || "");
+    var t = res + " · " + String(p.admission || "");
+    if (RES_MUST_RE.test(t)) return "must";
+    if (DEAL_POS_RE.test(res.replace(DEAL_NEG_RE, " "))) return "pre";
+    if (RES_FREE_RE.test(t)) return "free";
+    return "none";
+  }
+  function reserveBadgeHTML(p, showFree) {
+    var lv = reserveLevel(p);
+    var tip = esc(p.reservation || "");
+    if (lv === "must") return '<span class="rq-badge rq-must" title="' + tip + '">예약 필수</span>';
+    if (lv === "pre") return '<span class="rq-badge rq-pre" title="' + tip + '">사전예약·예매</span>';
+    if (showFree && lv === "free") return '<span class="rq-badge rq-free" title="' + tip + '">자유 입장</span>';
+    return "";
+  }
+  function dealStripHTML(p) {
+    if (!hasDeal(p)) return "";
+    var parts = ['<span class="ds-k">🎟️ 예약·할인</span>'];
+    var lv = reserveLevel(p);
+    if (lv === "must") parts.push('<span class="rq-badge rq-must">예약 필수</span>');
+    else if (lv === "pre") parts.push('<span class="rq-badge rq-pre">사전예약·예매</span>');
+    if (p.discount_url) parts.push('<span class="ds-disc" title="' + esc(p.discount_label || "할인·사전등록") + '">🏷 ' + esc(p.discount_label || "할인·사전등록") + '</span>');
+    return '<div class="deal-strip">' + parts.join("") + '</div>';
+  }
+
   /* ---------- 근처 숙소 제휴 슬롯 ---------- */
   function addDays(iso, n) {
     var t = Date.parse(iso + "T00:00:00+09:00");
@@ -860,6 +1019,10 @@
   /* ---------- 찜 목록 (localStorage) ---------- */
   var WISH_KEY = "seoulPopupRadar.wishlist.v1";
   var wishIds = loadWishIds();
+  // 데이트 동선 순서 — 찜 목록과 별도 키에 저장한다 (기존 찜 키는 그대로 유지)
+  var ROUTE_KEY = "seoulPopupRadar.route.v1";
+  var routeIds = loadRouteIds();
+  var routeMode = false; // true면 드로어·지도가 '데이트 동선' 보기 상태
 
   function loadWishIds() {
     try {
@@ -893,6 +1056,7 @@
     syncWishButtons();
     renderWishPanel();
     renderShareBanner();
+    refreshRouteUI();
     toast(added ? "찜 목록에 담았어요 · 🧺 " + wishIds.length + "곳" : "찜에서 뺐어요");
     trackEvent(added ? "wish_add" : "wish_remove", { id: id, total: wishIds.length });
   }
@@ -958,6 +1122,7 @@
 
   function renderWishPanel() {
     var listEl = document.getElementById("wishList");
+    var routeEl = document.getElementById("routePanel");
     if (!listEl) return;
     var ref = refDate();
     var v = visibleWishItems();
@@ -984,42 +1149,65 @@
     var clearBtn = document.getElementById("cartClear");
     var shareBtn = document.getElementById("cartShare");
     if (copyBtn) copyBtn.disabled = count === 0;
-    if (shareBtn) shareBtn.disabled = count === 0;
+    if (shareBtn) {
+      shareBtn.disabled = count === 0;
+      shareBtn.textContent = routeMode ? "🔗 동선 링크 공유" : "🔗 코스 링크 공유";
+    }
     if (clearBtn) clearBtn.disabled = count === 0 && wishIds.length === 0;
 
-    if (!count) {
-      listEl.innerHTML = '<div class="w-empty"><span class="em">🧺</span><b>아직 담은 팝업이 없어요</b><p>카드의 <b>♡ 찜</b>을 누르면 여기에 담겨요. 담아 둔 목록은 이 브라우저에 저장되어 새로고침해도 그대로 남아요.</p></div>';
-      return;
-    }
+    // 드로어 탭 표시
+    var tabWish = document.getElementById("tabWish"), tabRoute = document.getElementById("tabRoute"), tabN = document.getElementById("tabWishN");
+    if (tabWish) tabWish.setAttribute("aria-pressed", String(!routeMode));
+    if (tabRoute) tabRoute.setAttribute("aria-pressed", String(routeMode));
+    if (tabN) tabN.textContent = count;
 
-    listEl.innerHTML = '<ul class="w-list">' + v.items.map(function (p) {
-      var st = wishStatus(p, ref);
-      return '<li class="w-item" data-wish-item="' + esc(p.id) + '">' +
-        '<div class="w-top"><b>' + esc(p.title) + '</b>' +
-          '<button class="w-x" type="button" data-wish-remove="' + esc(p.id) + '" aria-label="' + esc(p.title) + ' 찜에서 빼기">✕</button></div>' +
-        '<div class="w-state"><span class="badge ' + st.cls + '">' + esc(st.text) + '</span>' +
-          '<span>' + fmtDateFull(p.start_date) + ' – ' + fmtDateFull(p.end_date) + '</span></div>' +
-        '<p class="w-line">📍 <b>' + esc(p.place) + '</b> · ' + esc(p.address) + '</p>' +
-        '<p class="w-line">🎟 ' + esc(p.admission || "—") + '</p>' +
-        '<p class="w-line">🙋 ' + esc(p.reservation || "자유 관람") + '</p>' +
-        '<div class="w-links">' + wishLinksHTML(p) + '</div>' +
-      '</li>';
-    }).join("") + '</ul>';
+    var body = document.getElementById("drawerBody");
+    var keepScroll = body ? body.scrollTop : 0;
+    listEl.hidden = !!routeMode;
+    if (routeEl) routeEl.hidden = !routeMode;
+
+    if (routeMode) {
+      if (routeEl) routeEl.innerHTML = routePanelHTML();
+    } else if (!count) {
+      listEl.innerHTML = '<div class="w-empty"><span class="em">🧺</span><b>아직 담은 팝업이 없어요</b><p>카드의 <b>♡ 찜</b>을 누르면 여기에 담겨요. 담아 둔 목록은 이 브라우저에 저장되어 새로고침해도 그대로 남아요.</p>' + recommendHTML() + '</div>';
+    } else {
+      listEl.innerHTML = '<ul class="w-list">' + v.items.map(function (p) {
+        var st = wishStatus(p, ref);
+        var rq = reserveBadgeHTML(p, false);
+        return '<li class="w-item" data-wish-item="' + esc(p.id) + '">' +
+          '<div class="w-top"><b>' + esc(p.title) + '</b>' +
+            '<button class="w-x" type="button" data-wish-remove="' + esc(p.id) + '" aria-label="' + esc(p.title) + ' 찜에서 빼기">✕</button></div>' +
+          '<div class="w-state"><span class="badge ' + st.cls + '">' + esc(st.text) + '</span>' + (rq ? ' ' + rq : '') +
+            '<span>' + fmtDateFull(p.start_date) + ' – ' + fmtDateFull(p.end_date) + '</span></div>' +
+          '<p class="w-line">📍 <b>' + esc(p.place) + '</b> · ' + esc(p.address) + '</p>' +
+          '<p class="w-line">🎟 ' + esc(p.admission || "—") + '</p>' +
+          '<p class="w-line">🙋 ' + esc(p.reservation || "자유 관람") + '</p>' +
+          '<div class="w-links">' + wishLinksHTML(p) + '</div>' +
+        '</li>';
+      }).join("") + '</ul>';
+    }
+    if (body) body.scrollTop = keepScroll;
   }
 
   function wishListText() {
     var ref = refDate();
-    var v = visibleWishItems();
-    var lines = ["🧺 팝업·전시·축제 레이더 · 찜 목록 " + v.items.length + "곳 (" + fmtDateDot(ref) + " 기준)", ""];
-    v.items.forEach(function (p, i) {
+    var items = routeItems(); // 가능하면 동선 순서대로
+    var t = routeMode && items.length >= 2 ? routeTotals(items) : null;
+    var lines = ["🧺 팝업·전시·축제 레이더 · 찜 목록 " + items.length + "곳 (" + fmtDateDot(ref) + " 기준)", ""];
+    if (t) {
+      lines.push("🗓️ 데이트 동선 · 총 이동 약 " + fmtKmTotal(t.km) + " · 예상 약 " + fmtDur(t.minutes));
+      lines.push("");
+    }
+    items.forEach(function (p, i) {
       lines.push((i + 1) + ". " + p.title + " — " + wishStatus(p, ref).text);
       lines.push("   기간: " + fmtDateFull(p.start_date) + " – " + fmtDateFull(p.end_date));
       lines.push("   장소: " + p.place + " · " + p.address);
       lines.push("   입장: " + (p.admission || "—"));
-      lines.push("   예약: " + (p.reservation || "자유 관람"));
+      lines.push("   예약: " + (reserveLevel(p) === "must" ? "[예약 필수] " : "") + (p.reservation || "자유 관람"));
       if (p.reservation_url) lines.push("   예약 링크: " + p.reservation_url);
       if (p.discount_url) lines.push("   할인 링크: " + p.discount_url);
       lines.push("   지도: " + naverUrl(p));
+      if (t && t.legs[i] && t.legs[i].km != null) lines.push("   ↳ 다음 장소까지 " + fmtKm(t.legs[i].km) + " · " + (t.legs[i].mode === "walk" ? "도보 약 " : "차·대중교통 약 ") + fmtDur(t.legs[i].minutes));
       lines.push("");
     });
     lines.push("https://roro0913.github.io/seoul-popup-radar/");
@@ -1091,28 +1279,348 @@
     syncWishButtons();
     renderWishPanel();
     renderShareBanner();
+    refreshRouteUI();
     toast(added ? added + "곳을 내 찜에 담았어요 · 🧺 " + wishIds.length + "곳" : "이미 모두 내 찜에 있어요");
     trackEvent("share_save_all", { added: added });
   }
 
   function copyShareCourse(btn) {
-    var items = visibleWishItems().items;
+    var items = routeItems(); // 동선 순서를 그대로 담는다
     if (!items.length) { toast("공유할 찜이 없어요. 카드의 ♡ 찜을 먼저 눌러 주세요."); return; }
     var ids = items.map(function (p) { return p.id; }).join(",");
     var base = window.location.href.split("#")[0].split("?")[0];
     var link = base + "?" + SHARE_PARAM + "=" + ids;
     if (state.refDate) link += "&d=" + encodeURIComponent(state.refDate);
     copyText(link).then(function () {
-      toast("코스 링크를 복사했어요 · " + items.length + "곳");
+      toast((routeMode ? "동선 링크" : "코스 링크") + "를 복사했어요 · " + items.length + "곳");
       if (btn) {
         var old = btn.textContent;
         btn.textContent = "복사됨!";
         setTimeout(function () { btn.textContent = old; }, 1700);
       }
-      trackEvent("share_course_link", { count: items.length });
+      trackEvent("share_course_link", { count: items.length, ordered: routeMode });
     }).catch(function () {
       toast("복사가 안 됐어요. 브라우저 권한을 확인해 주세요.");
     });
+  }
+
+  /* ---------- 데이트 동선 (찜한 곳 가까운 순 정렬 · 구간 거리 · 지도 경로) ---------- */
+  function loadRouteIds() {
+    try {
+      var raw = localStorage.getItem(ROUTE_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      var seen = {};
+      return arr.filter(function (id) {
+        if (typeof id !== "string" || !id || seen[id]) return false;
+        seen[id] = 1;
+        return true;
+      });
+    } catch (e) { return []; }
+  }
+  function saveRouteIds() {
+    try { localStorage.setItem(ROUTE_KEY, JSON.stringify(routeIds)); } catch (e) {}
+  }
+  // 지금 보이는 찜 항목을 동선 순서대로 돌려준다.
+  // 기준일 미리보기로 잠시 숨긴 항목은 저장된 동선 순서에서 지우지 않고 화면에서만 뺐다가,
+  // 오늘로 돌아오면 원래 자리 그대로 다시 보여 준다. 찜에서 뺀 항목·새로 담은 항목만 순서를 맞춘다.
+  function routeItems() {
+    var v = visibleWishItems();
+    var wishSet = {};
+    wishIds.forEach(function (id) { wishSet[id] = 1; });
+    var next = routeIds.filter(function (id) { return !!wishSet[id]; });
+    wishIds.forEach(function (id) { if (next.indexOf(id) === -1) next.push(id); });
+    var same = next.length === routeIds.length;
+    if (same) for (var i = 0; i < next.length; i++) if (next[i] !== routeIds[i]) { same = false; break; }
+    if (!same) { routeIds = next; saveRouteIds(); }
+    var byId = {};
+    v.items.forEach(function (p) { byId[p.id] = p; });
+    return next.filter(function (id) { return !!byId[id]; }).map(function (id) { return byId[id]; });
+  }
+  function haversineKm(a, b) {
+    var R = 6371, rad = Math.PI / 180;
+    var la1 = Number(a.lat) * rad, la2 = Number(b.lat) * rad;
+    var dLat = (Number(b.lat) - Number(a.lat)) * rad;
+    var dLng = (Number(b.lng) - Number(a.lng)) * rad;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(la1) * Math.cos(la2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  // 최근접 이웃: 모든 출발점을 시도해 총 이동 거리가 가장 짧은 순서를 고른다.
+  function autoOrderIds(items) {
+    var withC = [], rest = [];
+    items.forEach(function (p) { (hasCoord(p) ? withC : rest).push(p); });
+    if (withC.length <= 2) return withC.concat(rest).map(function (p) { return p.id; });
+    var best = null;
+    for (var s = 0; s < withC.length; s++) {
+      var used = new Array(withC.length);
+      var order = [s]; used[s] = true;
+      var total = 0, cur = s;
+      for (var k = 1; k < withC.length; k++) {
+        var ni = -1, nd = Infinity;
+        for (var j = 0; j < withC.length; j++) {
+          if (used[j]) continue;
+          var dd = haversineKm(withC[cur], withC[j]);
+          if (dd < nd - 1e-9) { nd = dd; ni = j; }
+        }
+        total += nd; used[ni] = true; order.push(ni); cur = ni;
+      }
+      if (!best || total < best.total - 1e-9) best = { order: order, total: total };
+    }
+    return best.order.map(function (i) { return withC[i].id; }).concat(rest.map(function (p) { return p.id; }));
+  }
+  function fmtKm(km) {
+    if (km == null || !isFinite(km)) return "거리 미확인";
+    if (km < 0.05) return "바로 옆";
+    if (km < 1) return Math.max(10, Math.round(km * 100) * 10) + "m";
+    return km.toFixed(1) + "km";
+  }
+  function fmtKmTotal(km) {
+    if (!(km > 0)) return "0m";
+    if (km < 1) return Math.round(km * 100) * 10 + "m";
+    return km.toFixed(1) + "km";
+  }
+  function fmtDur(mins) {
+    mins = Math.max(1, Math.round(mins || 0));
+    if (mins < 60) return mins + "분";
+    var h = Math.floor(mins / 60), m = mins % 60;
+    return h + "시간" + (m ? " " + m + "분" : "");
+  }
+  // 직선거리 기준 참고용 소요 시간: 2.5km 이내는 도보(4km/h), 시내는 차·대중교통(20km/h), 장거리는 60km/h
+  function travelMinutes(km) {
+    if (km < 0.05) return 1;
+    if (km <= 2.5) return Math.max(1, Math.round(km * 1.2 / 4 * 60));
+    if (km < 30) return Math.max(3, Math.round(km * 1.3 / 20 * 60));
+    return Math.max(10, Math.round(km * 1.2 / 60 * 60));
+  }
+  function routeLegs(items) {
+    var legs = [];
+    for (var i = 0; i < items.length - 1; i++) {
+      var a = items[i], b = items[i + 1];
+      if (!hasCoord(a) || !hasCoord(b)) { legs.push({ from: a, to: b, km: null }); continue; }
+      var km = haversineKm(a, b);
+      legs.push({ from: a, to: b, km: km, mode: km <= 2.5 ? "walk" : "car", minutes: travelMinutes(km) });
+    }
+    return legs;
+  }
+  function routeTotals(items) {
+    var legs = routeLegs(items), km = 0, mins = 0, unknown = 0;
+    legs.forEach(function (l) { if (l.km == null) unknown++; else { km += l.km; mins += l.minutes; } });
+    return { legs: legs, km: km, minutes: mins, unknown: unknown };
+  }
+  // 네이버지도 웹 길찾기: 경도,위도,이름,, / 카카오맵 길찾기: 이름,위도,경도
+  function naverDirUrl(a, b, mode) {
+    function pt(p) { return Number(p.lng) + "," + Number(p.lat) + "," + encodeURIComponent(p.place || p.title) + ",,"; }
+    return "https://map.naver.com/p/directions/" + pt(a) + "/" + pt(b) + "/-/" + (mode === "car" ? "car" : "walk");
+  }
+  function kakaoDirUrl(a, b, mode) {
+    function pt(p) { return encodeURIComponent(p.place || p.title) + "," + Number(p.lat) + "," + Number(p.lng); }
+    return "https://map.kakao.com/link/by/" + (mode === "car" ? "traffic" : "walk") + "/" + pt(a) + "/" + pt(b);
+  }
+  function naverNearbyUrl(p) { return "https://map.naver.com/p/search/" + encodeURIComponent(p.place + " 카페 맛집"); }
+  function kakaoNearbyUrl(p) { return "https://map.kakao.com/link/search/" + encodeURIComponent(p.place + " 카페 맛집"); }
+  // 사용자 기기 시각 기준 오후 3~5시에는 카페·맛집 브레이크타임 안내를 짧게 붙인다.
+  function breakHintHTML() {
+    var h = new Date().getHours();
+    if (h >= 15 && h <= 17) return '<p class="rt-break">⏰ 브레이크타임 시간대예요 · 지도에서 영업중 확인</p>';
+    return "";
+  }
+
+  function routePanelHTML() {
+    var ref = refDate();
+    var items = routeItems();
+    if (!items.length) {
+      return '<div class="rt-empty"><span class="em">🗓️</span><b>아직 동선을 짤 곳이 없어요</b><p>카드의 <b>♡ 찜</b>으로 2~3곳을 담으면 가까운 순서로 동선을 짜고, 구간별 거리와 지도 경로를 보여 드려요.</p>' + recommendHTML() + '</div>';
+    }
+    var t = routeTotals(items);
+    var hint = breakHintHTML();
+    var html = '<div class="rt-head"><div class="rt-summary">' +
+      '<span class="rt-total"><b>' + items.length + '곳</b></span>' +
+      (items.length > 1
+        ? '<span>총 이동 약 <b>' + fmtKmTotal(t.km) + '</b></span><span>예상 약 <b>' + fmtDur(t.minutes) + '</b></span>'
+        : '<span>한 곳만 담았어요 · 2곳 이상이면 동선이 이어져요</span>') +
+      '</div>' +
+      '<p class="rt-note">직선거리 기준 참고용이에요 · 2.5km 이내 구간은 도보(4km/h), 먼 구간은 차·대중교통 기준이라 실제 경로는 조금 더 길 수 있어요.</p>' +
+      '<div class="rt-acts">' +
+        '<button type="button" data-route-auto>✨ 자동 추천 순서</button>' +
+        '<button type="button" class="primary" data-route-map>🗺️ 지도에서 동선 보기</button>' +
+      '</div></div>';
+    html += '<ol class="rt-list">';
+    items.forEach(function (p, i) {
+      var st = wishStatus(p, ref);
+      html += '<li class="rt-item" data-route-item="' + esc(p.id) + '">' +
+        '<div class="rt-top">' +
+          '<span class="rt-num">' + (i + 1) + '</span>' +
+          '<div class="rt-main"><b>' + esc(p.title) + '</b>' +
+            '<span class="rt-sub">' + esc(p.area) + ' · ' + esc(p.place) + '</span>' +
+            '<div class="rt-badges"><span class="badge ' + st.cls + '">' + esc(st.text) + '</span>' + reserveBadgeHTML(p, false) + '</div>' +
+          '</div>' +
+          '<div class="rt-move">' +
+            '<button type="button" data-route-up="' + esc(p.id) + '" aria-label="' + esc(p.title) + ' 위로 이동"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+            '<button type="button" data-route-down="' + esc(p.id) + '" aria-label="' + esc(p.title) + ' 아래로 이동"' + (i === items.length - 1 ? ' disabled' : '') + '>↓</button>' +
+          '</div>' +
+          '<button class="w-x" type="button" data-wish-remove="' + esc(p.id) + '" aria-label="' + esc(p.title) + ' 찜에서 빼기">✕</button>' +
+        '</div>' +
+        '<div class="rt-links">' + wishLinksHTML(p) + '</div>' +
+        '<div class="rt-nearby"><span>🍽️ 근처 카페·맛집</span>' +
+          '<a class="nv" href="' + esc(naverNearbyUrl(p)) + '" target="_blank" rel="noopener noreferrer" data-ev="click_nearby" data-ev-id="' + esc(p.id) + '" data-ev-from="route" data-ev-map="naver">네이버지도</a>' +
+          '<a class="kk" href="' + esc(kakaoNearbyUrl(p)) + '" target="_blank" rel="noopener noreferrer" data-ev="click_nearby" data-ev-id="' + esc(p.id) + '" data-ev-from="route" data-ev-map="kakao">카카오맵</a>' +
+          hint +
+        '</div>' +
+      '</li>';
+      if (i < items.length - 1) {
+        var l = t.legs[i];
+        if (l && l.km != null) {
+          html += '<li class="rt-leg">' +
+            '<div class="rt-leg-line">↓ <b>' + fmtKm(l.km) + '</b> · <span>' + (l.mode === "walk" ? "도보 약 " : "차·대중교통 약 ") + fmtDur(l.minutes) + '</span></div>' +
+            '<div class="rt-leg-links">' +
+              '<a class="nv" href="' + esc(naverDirUrl(l.from, l.to, l.mode)) + '" target="_blank" rel="noopener noreferrer" data-ev="click_directions" data-ev-id="' + esc(l.from.id) + '" data-ev-from="route" data-ev-map="naver">네이버 길찾기</a>' +
+              '<a class="kk" href="' + esc(kakaoDirUrl(l.from, l.to, l.mode)) + '" target="_blank" rel="noopener noreferrer" data-ev="click_directions" data-ev-id="' + esc(l.from.id) + '" data-ev-from="route" data-ev-map="kakao">카카오 길찾기</a>' +
+            '</div>' +
+          '</li>';
+        } else {
+          html += '<li class="rt-leg"><div class="rt-leg-line">↓ <span>좌표가 없어 거리를 계산하지 못했어요</span></div></li>';
+        }
+      }
+    });
+    html += '</ol>';
+    return html;
+  }
+
+  /* ---------- 오늘의 추천 데이트 코스 (찜이 비었을 때 원클릭 담기) ---------- */
+  function chainPick(items) {
+    // 마감이 가장 가까운 곳에서 시작해 가까운 순으로 최대 3곳을 잇는다.
+    var pool = items.slice().sort(function (a, b) {
+      return a.end_date.localeCompare(b.end_date) || String(a.id).localeCompare(String(b.id));
+    });
+    var order = [pool[0]];
+    var rest = pool.slice(1);
+    while (order.length < 3 && rest.length) {
+      var cur = order[order.length - 1];
+      rest.sort(function (a, b) { return haversineKm(cur, a) - haversineKm(cur, b); });
+      order.push(rest.shift());
+    }
+    return order;
+  }
+  function tightness(items) {
+    var sum = 0, n = 0;
+    for (var i = 0; i < items.length; i++) for (var j = i + 1; j < items.length; j++) { sum += haversineKm(items[i], items[j]); n++; }
+    return n ? sum / n : Infinity;
+  }
+  function makeCourse(group, items) {
+    var order = chainPick(items);
+    var t = routeTotals(order);
+    var same = order.every(function (p) { return haversineKm(order[0], p) < 0.05; });
+    return {
+      key: group,
+      title: (same ? "🏬 " : "🎪 ") + group + (same ? " 실내 코스" : " 산책 코스"),
+      ids: order.map(function (p) { return p.id; }),
+      items: order,
+      km: t.km,
+      minutes: t.minutes
+    };
+  }
+  function recommendCourses() {
+    if (!DATA) return [];
+    var ref = refDate();
+    var now = (DATA.popups || []).filter(function (p) { return hasCoord(p) && p.start_date <= ref && p.end_date >= ref; });
+    var groups = {};
+    now.forEach(function (p) {
+      var g = areaOf(p);
+      if (g === "수도권·경기" || g === "전국·지방") return; // 데이트 코스는 서울 동네 중심
+      if (!groups[g]) groups[g] = [];
+      groups[g].push(p);
+    });
+    var keys = Object.keys(groups).filter(function (g) { return groups[g].length >= 3; });
+    if (!keys.length) return [];
+    keys.sort(function (a, b) { return groups[b].length - groups[a].length || a.localeCompare(b); });
+    var courses = [makeCourse(keys[0], groups[keys[0]])];
+    var rest = keys.slice(1).sort(function (a, b) { return tightness(groups[a]) - tightness(groups[b]); });
+    if (rest.length) courses.push(makeCourse(rest[0], groups[rest[0]]));
+    return courses;
+  }
+  function recommendHTML() {
+    var courses = recommendCourses();
+    if (!courses.length) return "";
+    var html = '<div class="rec-wrap"><p class="rec-head">오늘의 추천 데이트 코스 <span>지금 열려 있는 곳 중 가까운 3곳을 골라 자동으로 짰어요. 한 번에 찜에 담고 바로 동선을 시작해 보세요.</span></p>';
+    courses.forEach(function (c) {
+      html += '<div class="rec-card">' +
+        '<div class="rec-t">' + esc(c.title) + '</div>' +
+        '<p class="rec-m">' + c.items.length + '곳 · 총 이동 약 ' + fmtKmTotal(c.km) + ' · 예상 약 ' + fmtDur(c.minutes) + '</p>' +
+        '<ul class="rec-list">' + c.items.map(function (p, i) {
+          return '<li><span class="n">' + (i + 1) + '</span><span>' + esc(p.title) + ' <em class="pl">· ' + esc(p.place) + '</em>' + (reserveLevel(p) === "must" ? ' <span class="rq-badge rq-must">예약 필수</span>' : '') + '</span></li>';
+        }).join("") + '</ul>' +
+        '<button type="button" class="rec-btn" data-rec-add="' + esc(c.ids.join(",")) + '">이 코스 찜에 담고 동선 짜기</button>' +
+      '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+  function addRecommendedCourse(str) {
+    var ids = String(str || "").split(",").filter(function (id) { return !!popupById(id); });
+    if (!ids.length) return;
+    var added = 0;
+    ids.forEach(function (id) { if (wishIds.indexOf(id) === -1) { wishIds.push(id); added++; } });
+    saveWishIds();
+    routeIds = ids.slice(); // 추천 순서(가까운 순) 그대로 동선으로 시작
+    saveRouteIds();
+    routeMode = true;
+    syncWishButtons();
+    render();
+    var body = document.getElementById("drawerBody");
+    if (body) body.scrollTop = 0;
+    toast(added ? "추천 코스 " + ids.length + "곳을 찜에 담고 동선을 짰어요" : "이미 찜에 담긴 코스예요 · 동선을 열었어요");
+    trackEvent("recommend_add", { ids: ids.join(","), added: added });
+  }
+
+  function setDrawerTab(tab) {
+    var toRoute = tab === "route";
+    var first = toRoute && !routeMode;
+    routeMode = toRoute;
+    if (first) {
+      var hadOrder = routeIds.length > 0;
+      var items = routeItems();
+      if (!hadOrder && items.length >= 2) {
+        routeIds = autoOrderIds(items);
+        saveRouteIds();
+        trackEvent("route_auto", { count: items.length, auto_init: true });
+      }
+    }
+    render();
+    var body = document.getElementById("drawerBody");
+    if (body) body.scrollTop = 0;
+    trackEvent(toRoute ? "route_view" : "wish_view", { count: routeItems().length });
+  }
+  function moveRoute(id, dir) {
+    var ids = routeItems().map(function (p) { return p.id; });
+    var i = ids.indexOf(id), j = i + dir;
+    if (i < 0 || j < 0 || j >= ids.length) return;
+    var tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
+    routeIds = ids;
+    saveRouteIds();
+    render();
+    trackEvent("route_reorder", { id: id, dir: dir < 0 ? "up" : "down", count: ids.length });
+  }
+  function renderRouteBanner() {
+    var el = document.getElementById("routeBanner");
+    if (!el) return;
+    if (!routeMode) { el.hidden = true; el.innerHTML = ""; return; }
+    var items = routeItems();
+    if (!items.length) { el.hidden = true; el.innerHTML = ""; return; }
+    var t = routeTotals(items);
+    el.hidden = false;
+    el.innerHTML = '<span class="em" aria-hidden="true">🗓️</span>' +
+      '<div class="txt"><b>데이트 동선 보기 중</b> · ' + items.length + '곳' +
+        (items.length > 1 ? ' · 총 이동 약 <b>' + fmtKmTotal(t.km) + '</b> · 예상 약 <b>' + fmtDur(t.minutes) + '</b>' : '') +
+        '<br><span class="sub">지도에서 번호 순서대로 점선 경로를 보여 드려요. 순서는 ‘동선 편집’에서 바꿀 수 있어요.</span></div>' +
+      '<div class="acts">' +
+        '<button type="button" class="primary" data-route-edit>동선 편집</button>' +
+        '<button type="button" data-route-off>동선 보기 끄기</button>' +
+      '</div>';
+  }
+  function refreshRouteUI() {
+    renderRouteBanner();
+    if (viewMode === "map" && mapRuntime.map) renderMap(lastRenderedList || [], "");
   }
 
   function openDrawer() {
@@ -1224,6 +1732,8 @@
     });
     var freeBtn = document.getElementById("freeChip");
     if (freeBtn) freeBtn.setAttribute("aria-pressed", String(!!state.freeOnly));
+    var dealBtn = document.getElementById("dealChip");
+    if (dealBtn) dealBtn.setAttribute("aria-pressed", String(!!state.dealOnly));
   }
 
   /* ---------- card ---------- */
@@ -1296,11 +1806,12 @@
           '<dt>운영</dt><dd>' + esc(p.hours) + '</dd>' +
           '<dt>주소</dt><dd>' + esc(p.address) + '</dd>' +
           '<dt>입장</dt><dd>' + esc(p.admission) + '</dd>' +
-          '<dt>예약</dt><dd class="res">' + esc(p.reservation || "자유 관람") + '</dd>' +
+          '<dt>예약</dt><dd class="res">' + reserveBadgeHTML(p, false) + esc(p.reservation || "자유 관람") + '</dd>' +
         '</dl>' +
         '<div class="note go"><span class="ic">🚇</span><span><b>가는 법</b> · ' + esc(p.how_to_go) + '</span></div>' +
         '<div class="note tip"><span class="ic">💡</span><span><b>체크포인트</b> · ' + esc(p.checkpoint) + '</span></div>' +
-        '<div class="actions">' +
+        dealStripHTML(p) +
+        '<div class="actions' + (hasDeal(p) ? ' deal' : '') + '">' +
           primaryButtonsHTML(p) +
           stayBtn +
           '<a class="btn btn-naver" href="' + esc(naverUrl(p)) + '" target="_blank" rel="noopener noreferrer" data-ev="click_map" data-ev-id="' + esc(p.id) + '" data-ev-map="naver">' +
@@ -1364,7 +1875,7 @@
     return isFinite(la) && isFinite(ln) && Math.abs(la) <= 90 && Math.abs(ln) <= 180;
   }
 
-  function mapPopupHTML(p) {
+  function mapPopupHTML(p, step) {
     var ref = refDate();
     var d = dayDiff(ref, p.end_date);
     var status;
@@ -1373,11 +1884,14 @@
     else status = "진행중 · 종료 D-" + d;
     var links = [];
     if (p.reservation_url) links.push('<a class="res" href="' + esc(p.reservation_url) + '" target="_blank" rel="noopener noreferrer" data-ev="click_reservation" data-ev-id="' + esc(p.id) + '" data-ev-from="map">🎟 ' + esc(p.reservation_label || "예약") + '</a>');
+    if (p.discount_url && p.discount_url !== p.reservation_url) links.push('<a class="disc" href="' + esc(p.discount_url) + '" target="_blank" rel="noopener noreferrer" data-ev="click_discount" data-ev-id="' + esc(p.id) + '" data-ev-from="map">🏷 ' + esc(p.discount_label || "할인") + '</a>');
     if (p.official_url || p.source_url) links.push('<a class="off" href="' + esc(p.official_url || p.source_url) + '" target="_blank" rel="noopener noreferrer" data-ev="click_official" data-ev-id="' + esc(p.id) + '" data-ev-from="map">' + (p.official_url ? "공식" : "출처") + '</a>');
     links.push('<a href="' + esc(naverUrl(p)) + '" target="_blank" rel="noopener noreferrer" data-ev="click_map" data-ev-id="' + esc(p.id) + '" data-ev-from="map">지도</a>');
+    var rq = reserveBadgeHTML(p, false);
     return '<div>' +
+      (step ? '<p class="mp-step">🗓️ 데이트 동선 ' + step + '번째</p>' : '') +
       '<p class="mp-t">' + esc(p.title) + '</p>' +
-      '<p class="mp-l"><b>' + esc(status) + '</b></p>' +
+      '<p class="mp-l"><b>' + esc(status) + '</b>' + (rq ? ' ' + rq : '') + '</p>' +
       '<p class="mp-l">' + fmtDateFull(p.start_date) + ' – ' + fmtDateFull(p.end_date) + '</p>' +
       '<p class="mp-l">📍 ' + esc(p.place) + '</p>' +
       '<p class="mp-l">🎟 ' + esc(p.admission || "—") + '</p>' +
@@ -1397,10 +1911,69 @@
     if (note) { note.hidden = true; note.textContent = ""; }
   }
 
+  // 동선 보기: 1, 2, 3… 번호 마커 + 점선 폴리라인 + 해당 핀 범위 fitBounds
+  function renderRouteLayer(L, map, items) {
+    var pts = [];
+    var missing = 0;
+    items.forEach(function (p, i) {
+      if (!hasCoord(p)) { missing++; return; }
+      pts.push({ p: p, i: i, lat: Number(p.lat), lng: Number(p.lng), ox: 0, oy: 0 });
+    });
+    // 같은 건물처럼 40m 안에 붙은 마커는 살짝 부채꼴로 펼쳐서 번호가 모두 보이게 한다.
+    var used = {};
+    pts.forEach(function (a, ai) {
+      if (used[ai]) return;
+      var group = [a]; used[ai] = 1;
+      for (var aj = ai + 1; aj < pts.length; aj++) {
+        if (used[aj]) continue;
+        if (haversineKm(a.p, pts[aj].p) < 0.04) { group.push(pts[aj]); used[aj] = 1; }
+      }
+      if (group.length > 1) {
+        var rad = group.length === 2 ? 15 : 19;
+        group.forEach(function (g, gi) {
+          var ang = (Math.PI * 2 * gi / group.length) - Math.PI / 2;
+          g.ox = Math.round(Math.cos(ang) * rad); g.oy = Math.round(Math.sin(ang) * rad);
+        });
+      }
+    });
+    var latlngs = [];
+    var t = routeTotals(items);
+    var noteMsg = missing
+      ? "좌표가 없어 동선 지도에 못 올린 " + missing + "곳이 있어요."
+      : "🗓️ 데이트 동선 " + items.length + "곳 · 총 이동 약 " + fmtKmTotal(t.km) + " · 예상 약 " + fmtDur(t.minutes);
+    pts.forEach(function (g) {
+      var p = g.p;
+      latlngs.push([g.lat, g.lng]);
+      var icon = L.divIcon({
+        className: "route-marker",
+        html: "<span>" + (g.i + 1) + "</span>",
+        iconSize: [30, 30], iconAnchor: [15 - g.ox, 15 - g.oy], popupAnchor: [g.ox, -16 - g.oy]
+      });
+      var m = L.marker([g.lat, g.lng], { icon: icon, title: (g.i + 1) + ". " + p.title, riseOnHover: true, zIndexOffset: 400 - g.i });
+      if (g.ox || g.oy) m.on("mouseover", function () { m.setZIndexOffset(900); });
+      m.bindPopup(mapPopupHTML(p, g.i + 1), { maxWidth: 300, minWidth: 210, autoPan: true });
+      // 팝업이 열리면 요약 배지가 팝업을 가리지 않도록 잠시 숨기고, 닫히면 다시 보여 준다.
+      m.on("popupopen", hideMapNote);
+      m.on("popupclose", function () { showMapNote(noteMsg, false); });
+      m.addTo(mapRuntime.layer);
+    });
+    if (latlngs.length >= 2) {
+      L.polyline(latlngs, { color: "#e8462b", weight: 3, opacity: .85, dashArray: "7 9", lineCap: "round", lineJoin: "round" }).addTo(mapRuntime.layer);
+    }
+    showMapNote(noteMsg, false);
+    if (latlngs.length) {
+      try { map.fitBounds(mapRuntime.layer.getBounds().pad(0.16), { maxZoom: 15, animate: false }); } catch (e) {}
+    }
+  }
+
   function renderMap(list, emptyMsg) {
     ensureLeaflet().then(function (L) {
       var map = initMap(L);
       mapRuntime.layer.clearLayers();
+      if (routeMode) {
+        var rItems = routeItems();
+        if (rItems.length) { renderRouteLayer(L, map, rItems); map.invalidateSize(); return; }
+      }
       var missing = 0;
       list.forEach(function (p) {
         if (!hasCoord(p)) { missing++; return; }
@@ -1460,10 +2033,11 @@
     // 상태(지금 열림 / 오픈 예정 / 마감 임박) 필터를 칩 카운트에도 반영
     var scoped = pool.filter(function (p) { return matchStatus(p, ref); });
     var freeOK = function (p) { return !state.freeOnly || isFreeAdmission(p.admission); };
+    var dealOK = function (p) { return !state.dealOnly || hasDeal(p); };
 
     // 칩 카운트 — 다른 축의 필터를 적용한 기준으로 센다
     var baseForCat = scoped.filter(function (p) {
-      return (state.area === "전체" || areaOf(p) === state.area) && freeOK(p);
+      return (state.area === "전체" || areaOf(p) === state.area) && freeOK(p) && dealOK(p);
     });
     var catCounts = { "전체": baseForCat.length };
     GROUPS.slice(1).forEach(function (g) {
@@ -1474,7 +2048,7 @@
     });
 
     var baseForArea = scoped.filter(function (p) {
-      return inGroup(p, state.group) && freeOK(p);
+      return inGroup(p, state.group) && freeOK(p) && dealOK(p);
     });
     var areaCounts = { "전체": baseForArea.length };
     AREAS.slice(1).forEach(function (a) {
@@ -1486,9 +2060,15 @@
 
     // 무료 입장 칩 옆 숫자 — 지금 걸린 분류·지역·상태·공유 코스 안에서 무료인 곳
     var freeCount = scoped.filter(function (p) {
-      return inGroup(p, state.group) && (state.area === "전체" || areaOf(p) === state.area) && isFreeAdmission(p.admission);
+      return inGroup(p, state.group) && (state.area === "전체" || areaOf(p) === state.area) && dealOK(p) && isFreeAdmission(p.admission);
     }).length;
     setText("freeCount", freeCount);
+
+    // 🎟️ 예약·할인 칩 옆 숫자 — 지금 걸린 분류·지역·상태·무료 조건 안에서 예약·할인 정보가 있는 곳
+    var dealCount = scoped.filter(function (p) {
+      return inGroup(p, state.group) && (state.area === "전체" || areaOf(p) === state.area) && freeOK(p) && hasDeal(p);
+    }).length;
+    setText("dealCount", dealCount);
 
     var q = state.q.trim().toLowerCase();
     var list = pool.filter(function (p) {
@@ -1496,6 +2076,7 @@
       if (state.area !== "전체" && areaOf(p) !== state.area) return false;
       if (!matchStatus(p, ref)) return false;
       if (state.freeOnly && !isFreeAdmission(p.admission)) return false;
+      if (state.dealOnly && !hasDeal(p)) return false;
       if (!q) return true;
       var hay = [p.title, p.place, p.address, p.summary, p.area, p.category,
                  (p.tags || []).join(" "), p.checkpoint].join(" ").toLowerCase();
@@ -1539,11 +2120,13 @@
     syncChips();
     renderWishPanel();
     renderShareBanner();
+    renderRouteBanner();
 
     var grid = document.getElementById("grid");
     var stateEl = document.getElementById("state");
     var mapLayer = document.getElementById("mapLayer");
     var mapOn = viewMode === "map";
+    lastRenderedList = list;
 
     // 결과 건수 + 보기 전환 상태
     var rc = document.getElementById("resultCount");
@@ -1551,6 +2134,7 @@
       rc.innerHTML = '<b>' + list.length + '</b>곳 보는 중' +
         (shareOn ? ' · 공유 코스' : '') +
         (state.freeOnly ? ' · 무료 입장' : '') +
+        (state.dealOnly ? ' · 🎟️ 예약·할인' : '') +
         ' <span class="rc-total">/ 기준일 ' + fmtDateDot(ref) + ' 전체 ' + all.length + '곳</span>';
     }
     grid.hidden = mapOn;
@@ -1563,7 +2147,7 @@
         ? "공유받은 코스에서 지금 볼 수 있는 곳이 없어요. 기간이 지났거나 무료·분류·지역 조건에 맞지 않아요."
         : preview
           ? fmtDateDot(ref) + " 기준으로는 조건에 맞는 곳이 없어요. 기준일을 다른 날짜로 바꾸거나 ‘오늘로 되돌리기’를 눌러 보세요."
-          : "분류·지역·상태·무료 필터를 바꾸거나 검색어를 지워 보세요. 끝난 행사는 자동으로 내려갔을 수 있어요.";
+          : "분류·지역·상태·무료·예약·할인 필터를 바꾸거나 검색어를 지워 보세요. 끝난 행사는 자동으로 내려갔을 수 있어요.";
       stateEl.innerHTML = '<div class="state"><div class="em">🧹</div><h3>조건에 맞는 곳이 없어요</h3><p>' + esc(why) + '</p></div>';
       if (mapOn) renderMap([], why);
       return;
@@ -1612,6 +2196,7 @@
       syncWishButtons();
       renderWishPanel();
       renderShareBanner();
+      refreshRouteUI();
       toast("찜에서 뺐어요");
       trackEvent("wish_remove", { id: id, total: wishIds.length });
     }
@@ -1652,6 +2237,7 @@
       cartClearBtn.textContent = "전체 비우기";
       syncWishButtons();
       renderWishPanel();
+      refreshRouteUI();
       toast("찜 목록을 비웠어요");
       trackEvent("clear_wish_list", {});
       return;
@@ -1674,6 +2260,7 @@
     wishIds = loadWishIds();
     syncWishButtons();
     renderWishPanel();
+    refreshRouteUI();
   });
 
   // 정렬 / 검색 / 무료 필터 / 보기 전환
@@ -1700,6 +2287,53 @@
     var n = document.getElementById("freeCount");
     toast(state.freeOnly ? "무료 입장인 곳만 보여 드려요" + (n ? " · " + n.textContent + "곳" : "") : "무료 필터를 풀었어요");
     trackEvent("filter_free", { on: state.freeOnly });
+  });
+
+  var dealChip = document.getElementById("dealChip");
+  if (dealChip) dealChip.addEventListener("click", function () {
+    state.dealOnly = !state.dealOnly;
+    render();
+    var n = document.getElementById("dealCount");
+    toast(state.dealOnly ? "예약·할인 정보가 있는 곳만 보여 드려요" + (n ? " · " + n.textContent + "곳" : "") : "예약·할인 필터를 풀었어요");
+    trackEvent("filter_deal", { on: state.dealOnly });
+  });
+
+  // 찜 목록 드로어 탭 · 데이트 동선 버튼 (이벤트 위임)
+  document.querySelectorAll("[data-dtab]").forEach(function (b) {
+    b.addEventListener("click", function () { setDrawerTab(b.getAttribute("data-dtab")); });
+  });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-route-auto]")) {
+      var rItems = routeItems();
+      if (rItems.length < 2) { toast("2곳 이상 찜하면 자동으로 순서를 짤 수 있어요"); return; }
+      routeIds = autoOrderIds(rItems);
+      saveRouteIds();
+      render();
+      toast("가까운 순서로 동선을 새로 짰어요");
+      trackEvent("route_auto", { count: rItems.length });
+      return;
+    }
+    if (e.target.closest("[data-route-map]")) {
+      closeDrawer();
+      setView("map");
+      toast("지도에서 동선을 번호 순서대로 보여 드려요");
+      trackEvent("route_map", { count: routeItems().length });
+      return;
+    }
+    var up = e.target.closest("[data-route-up]");
+    if (up) { moveRoute(up.getAttribute("data-route-up"), -1); return; }
+    var down = e.target.closest("[data-route-down]");
+    if (down) { moveRoute(down.getAttribute("data-route-down"), 1); return; }
+    var rec = e.target.closest("[data-rec-add]");
+    if (rec) { addRecommendedCourse(rec.getAttribute("data-rec-add")); return; }
+    if (e.target.closest("[data-route-edit]")) { openDrawer(); setDrawerTab("route"); return; }
+    if (e.target.closest("[data-route-off]")) {
+      routeMode = false;
+      render();
+      toast("동선 보기를 껐어요");
+      trackEvent("route_off", {});
+      return;
+    }
   });
 
   document.querySelectorAll("[data-view]").forEach(function (b) {
