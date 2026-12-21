@@ -1622,6 +1622,15 @@
     renderRouteBanner();
     if (viewMode === "map" && mapRuntime.map) renderMap(lastRenderedList || [], "");
   }
+  // 동선 지도로 전환할 때, 목록 아래쪽에서 드로어를 열었더라도 지도가 화면에 보이도록 스크롤을 맞춘다.
+  function scrollToMapTop() {
+    var bar = document.getElementById("viewBar");
+    if (!bar) return;
+    var tb = document.querySelector(".toolbar");
+    var off = (tb ? tb.getBoundingClientRect().height : 0) + 10;
+    var y = bar.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
+    try { window.scrollTo(0, Math.max(0, y)); } catch (e) {}
+  }
 
   function openDrawer() {
     var d = document.getElementById("wishDrawer"), veil = document.getElementById("wishVeil");
@@ -2316,6 +2325,7 @@
     if (e.target.closest("[data-route-map]")) {
       closeDrawer();
       setView("map");
+      scrollToMapTop();
       toast("지도에서 동선을 번호 순서대로 보여 드려요");
       trackEvent("route_map", { count: routeItems().length });
       return;
