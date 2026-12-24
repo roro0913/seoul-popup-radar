@@ -5,9 +5,9 @@
     "generated_at": "2026-12-24T05:08:00+09:00",
     "last_verified": "2026-12-24",
     "timezone": "Asia/Seoul",
-    "count": 83,
+    "count": 81,
     "note": "2026-12-07 기준으로 공식 페이지·지자체 공지·한국관광공사 축제 정보·코엑스 공식 행사 일정에서 확인한 84건입니다. 서울 팝업·크리스마스 마켓·백화점 연말 연출·빛 축제·겨울 체험에 전국 주요 지역축제 23건(서울 6 · 수도권 4 · 전국 13)과 코엑스 행사·박람회·팝업 14건, 캐릭터·애니 IP 팝업·전시 6건(산엑스 유니버스·주술회전展·무민·52TOYS·동물의 숲 촬영 이벤트·매니어리틀)을 더했습니다. '캐릭터·애니'는 분류와 겹쳐서 걸리는 교차 태그로, popups.json의 tags에 '캐릭터·애니'가 있는 항목이 이 칩에 모입니다(원래 분류인 팝업·전시 칩에도 그대로 남습니다). 코엑스 항목은 무료 입장인지, 유료라면 사전등록·현장 요금을 admission에 그대로 적었습니다. 아직 열지 않은 행사는 카드에 '오픈 예정'으로 표시하고, end_date가 지난 항목은 clean-up 배치가 매일 KST 자정 이후 popups.json에서 지우며 브라우저에서도 같은 기준으로 한 번 더 걸러 냅니다. 2026-12-07 예약·할인 링크 보강: 예약/예매가 필요한 16건에 reservation_url·reservation_label을, 할인·사전등록 혜택이 있는 10건에 discount_url·discount_label을 주최 측 공식 예매처·공지에서 확인해 넣었습니다(코엑스 박람회 사전등록 5건, 오슬로우·공예트렌드 등). 확인되지 않은 링크는 넣지 않았습니다. 2026-12-07 지도·무료 필터·코스 공유·수익화 뼈대 추가: 각 항목의 lat·lng는 address를 Kakao 지도로 지오코딩한 좌표입니다(지도 보기 핀). 좌표가 없는 항목은 지도에서만 건너뛰고 목록에는 그대로 나옵니다.",
-    "cleaned_at": "2026-12-21T04:18:47+09:00"
+    "cleaned_at": "2026-12-25T05:37:48+09:00"
   },
   "popups": [
     {
@@ -232,37 +232,6 @@
         "패션",
         "파리",
         "포토존"
-      ],
-      "verified_at": "2026-12-06"
-    },
-    {
-      "id": "seoul-glow-society-christmas-market",
-      "title": "2026 서울 글로우 소사이어티 크리스마스 홀리데이 마켓",
-      "area": "성수",
-      "category": "크리스마스 마켓",
-      "place": "에스팩토리 D동",
-      "address": "서울 성동구 연무장15길 11",
-      "lat": 37.542822,
-      "lng": 127.058906,
-      "start_date": "2026-12-23",
-      "end_date": "2026-12-24",
-      "hours": "매일 10:00–21:00 (이틀간)",
-      "admission": "무료",
-      "reservation": "자유 입장",
-      "official_url": null,
-      "official_label": null,
-      "source_url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=492028",
-      "source_name": "스페셜타임스 · 유얼케이니 보도자료 (2026-11-30)",
-      "image_url": null,
-      "image_credit": null,
-      "summary": "뷰티·패션·라이프스타일 브랜드 50여 곳이 모이는 이틀짜리 크리스마스 마켓. K-POP 아이돌 공연과 팬사인회, 크리스마스 포토존과 기프트 이벤트가 함께 열려요.",
-      "how_to_go": "2호선 성수역 2번 출구에서 도보 약 7분(0.3km). 에스팩토리 D동은 단지 안쪽이에요.",
-      "checkpoint": "참여 브랜드와 공연 라인업은 서울 글로우 소사이어티 공식 인스타그램에 순차 공개돼요. 이틀만 열고, 같은 D동에서 12/8~1/31 디즈니 스타라이트 빌리지가 먼저 열려 있어요.",
-      "tags": [
-        "마켓",
-        "뷰티",
-        "K-POP",
-        "팬사인회"
       ],
       "verified_at": "2026-12-06"
     },
@@ -2471,37 +2440,6 @@
         "마키키",
         "성수",
         "시음"
-      ],
-      "verified_at": "2026-12-17"
-    },
-    {
-      "id": "coex-festive-gift-fair-2026",
-      "title": "2026 Festive Gift Fair @ 코엑스",
-      "area": "코엑스",
-      "category": "크리스마스 마켓",
-      "place": "코엑스 Hall B",
-      "address": "서울 강남구 영동대로 513 코엑스 Hall B",
-      "lat": 37.5118239121138,
-      "lng": 127.059159043842,
-      "start_date": "2026-12-22",
-      "end_date": "2026-12-24",
-      "hours": "12/22~23 11:00~18:00 / 12/24 11:00~17:00",
-      "admission": "미공개",
-      "reservation": "코엑스 공식 일정 확인",
-      "official_url": "https://www.coex.co.kr/en/exhibitions/festive-gift-fair/",
-      "official_label": "코엑스 공식 안내",
-      "source_url": "https://www.coex.co.kr/en/exhibitions/festive-gift-fair/",
-      "source_name": "코엑스 공식 일정 (2026-12-17 확인)",
-      "image_url": null,
-      "image_credit": null,
-      "summary": "크리스마스 직전 사흘간 코엑스 Hall B에서 열리는 연말 기프트 페어. 같은 주간 서울아트쇼(12/23~27)·서일페 V.22(12/24~27)와 함께 둘러보기 좋습니다.",
-      "how_to_go": "삼성역 5·6번 출구 또는 봉은사역 7번 출구 연결 코엑스 1층 Hall B",
-      "checkpoint": "마지막 날(12/24)은 17:00 조기 마감",
-      "tags": [
-        "코엑스",
-        "크리스마스",
-        "기프트",
-        "페어"
       ],
       "verified_at": "2026-12-17"
     },
