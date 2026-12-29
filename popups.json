@@ -5,9 +5,9 @@
     "generated_at": "2026-12-24T05:08:00+09:00",
     "last_verified": "2026-12-24",
     "timezone": "Asia/Seoul",
-    "count": 68,
+    "count": 64,
     "note": "2026-12-07 기준으로 공식 페이지·지자체 공지·한국관광공사 축제 정보·코엑스 공식 행사 일정에서 확인한 84건입니다. 서울 팝업·크리스마스 마켓·백화점 연말 연출·빛 축제·겨울 체험에 전국 주요 지역축제 23건(서울 6 · 수도권 4 · 전국 13)과 코엑스 행사·박람회·팝업 14건, 캐릭터·애니 IP 팝업·전시 6건(산엑스 유니버스·주술회전展·무민·52TOYS·동물의 숲 촬영 이벤트·매니어리틀)을 더했습니다. '캐릭터·애니'는 분류와 겹쳐서 걸리는 교차 태그로, popups.json의 tags에 '캐릭터·애니'가 있는 항목이 이 칩에 모입니다(원래 분류인 팝업·전시 칩에도 그대로 남습니다). 코엑스 항목은 무료 입장인지, 유료라면 사전등록·현장 요금을 admission에 그대로 적었습니다. 아직 열지 않은 행사는 카드에 '오픈 예정'으로 표시하고, end_date가 지난 항목은 clean-up 배치가 매일 KST 자정 이후 popups.json에서 지우며 브라우저에서도 같은 기준으로 한 번 더 걸러 냅니다. 2026-12-07 예약·할인 링크 보강: 예약/예매가 필요한 16건에 reservation_url·reservation_label을, 할인·사전등록 혜택이 있는 10건에 discount_url·discount_label을 주최 측 공식 예매처·공지에서 확인해 넣었습니다(코엑스 박람회 사전등록 5건, 오슬로우·공예트렌드 등). 확인되지 않은 링크는 넣지 않았습니다. 2026-12-07 지도·무료 필터·코스 공유·수익화 뼈대 추가: 각 항목의 lat·lng는 address를 Kakao 지도로 지오코딩한 좌표입니다(지도 보기 핀). 좌표가 없는 항목은 지도에서만 건너뛰고 목록에는 그대로 나옵니다.",
-    "cleaned_at": "2026-12-28T04:42:29+09:00"
+    "cleaned_at": "2026-12-29T09:10:51+09:00"
   },
   "popups": [
     {
@@ -170,37 +170,6 @@
         "뷰티",
         "홀리데이",
         "포토부스"
-      ],
-      "verified_at": "2026-12-06"
-    },
-    {
-      "id": "oliveyoung-awards-2026",
-      "title": "2026 올리브영 어워즈 팝업 @ 올리브영N 성수",
-      "area": "성수",
-      "category": "팝업",
-      "place": "올리브영N 성수",
-      "address": "서울 성동구 연무장7길 13",
-      "lat": 37.544183,
-      "lng": 127.054483,
-      "start_date": "2026-12-01",
-      "end_date": "2026-12-28",
-      "hours": "매일 10:00–22:00",
-      "admission": "무료",
-      "reservation": "자유 입장",
-      "official_url": "https://corp.oliveyoung.com/ko/newsroom/press/386",
-      "official_label": "CJ올리브영 보도자료",
-      "source_url": "https://corp.oliveyoung.com/ko/newsroom/press/386",
-      "source_name": "CJ올리브영 보도자료 (2026-11-29)",
-      "image_url": "https://d10yximrhdxai4.cloudfront.net/news/3d27aa22d2d04c79916cd43b4065905d.jpg",
-      "image_credit": "CJ올리브영 보도자료",
-      "summary": "1.9억 건 구매 데이터로 뽑은 올해의 K뷰티 수상작을 모은 팝업. 정통·트렌드·글로벌·트렌드팟 네 무대를 돌며 QR 스탬프를 모으면 럭키드로우에 참여할 수 있어요.",
-      "how_to_go": "2호선 성수역에서 연무장7길 13까지 지도 기준 도보 약 11분(0.7km).",
-      "checkpoint": "공간마다 운영 기간이 달라요 — 트렌드팟은 12/1~27, 1층 트렌드파운틴은 12/6~28이라 12/6~27 사이에 가면 둘 다 열려 있어요. 12/24·25에는 트렌드파운틴에 나타난 어워즈 산타에게 수상작 3개를 말하면 작은 선물을 줘요.",
-      "tags": [
-        "올리브영",
-        "K뷰티",
-        "어워즈",
-        "럭키드로우"
       ],
       "verified_at": "2026-12-06"
     },
@@ -871,38 +840,6 @@
       "reservation_label": "네이버 사전예약"
     },
     {
-      "id": "fable-unfinished-fable-seongsu",
-      "title": "페이블 팝업 — UNFINISHED FABLE",
-      "area": "성수",
-      "category": "팝업",
-      "place": "LCDC SEOUL 지하 1층 DDMMYY",
-      "address": "서울 성동구 연무장17길 10",
-      "lat": 37.541729,
-      "lng": 127.061561,
-      "start_date": "2026-12-01",
-      "end_date": "2026-12-28",
-      "hours": "매일 11:00–20:00",
-      "admission": "미공개 · LCDC 공식 안내에 입장료 표기 없음",
-      "reservation": "미공개 · 사전예약 안내 없음(현장 방문)",
-      "official_url": "https://lcdc-seoul.com/product/detail-event.html?cate_no=25&product_no=543",
-      "official_label": "LCDC SEOUL 공식 이벤트 페이지",
-      "source_url": "https://lcdc-seoul.com/product/detail-event.html?cate_no=25&product_no=543",
-      "source_name": "LCDC SEOUL 공식 행사 안내 (2026-12-06 확인)",
-      "image_url": "https://lcdc-seoul.com/web/product/big/202611/a4b815768433ba4b8700e9218b2d3bdf.jpg",
-      "image_credit": "LCDC SEOUL 공식 이벤트 페이지",
-      "summary": "향수 브랜드 페이블의 첫 팝업. 성수 LCDC 서울 지하 DDMMYY에서 자연·기술·향기에 관한 이야기를 공간 곳곳에 담았어요.",
-      "how_to_go": "2호선 성수역 3번 출구에서 연무장17길까지 도보 약 7분(600m 안팎). LCDC 서울 지하 1층이에요.",
-      "checkpoint": "전 제품 5% 할인에, 인스타 팔로우·카카오채널 추가하면 미니어처 향수를 줘요. 15만 원 이상은 향수 디스커버리 세트, 25만 원 이상은 롤온 퍼퓸 사은품이고 'Unfinished Note'를 남기면 50ml 본품을 준대요.",
-      "tags": [
-        "페이블",
-        "향수",
-        "성수",
-        "LCDC",
-        "팝업"
-      ],
-      "verified_at": "2026-12-06"
-    },
-    {
       "id": "michel-delacroix-lotte-museum",
       "title": "사랑을 담아, 미셸 들라크루아 드림",
       "area": "잠실",
@@ -1172,38 +1109,6 @@
         "캐릭터·애니",
         "무료",
         "용산"
-      ],
-      "verified_at": "2026-12-07"
-    },
-    {
-      "id": "magok-wish-village-2026",
-      "title": "2026 마곡위시빌리지 — 발산역 크리스마스 빛 광장",
-      "area": "마곡",
-      "category": "지역축제",
-      "place": "마곡문화거리 (발산역 1번 출구 앞 광장)",
-      "address": "서울 강서구 마곡동 797-13",
-      "lat": 37.559739,
-      "lng": 126.836524,
-      "start_date": "2026-11-27",
-      "end_date": "2026-12-28",
-      "hours": "매일 17:00–23:00 (11/27 점등식 18:00–19:00)",
-      "admission": "무료",
-      "reservation": "자유 관람 (야외 광장, 사전 신청 없음)",
-      "official_url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=489",
-      "official_label": "펀서울 공식 안내",
-      "source_url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=489",
-      "source_name": "서울시 펀서울 · 강서구 (2026-12-07 확인)",
-      "image_url": null,
-      "image_credit": null,
-      "summary": "강서구가 마곡문화거리에 연 연말 빛 광장. 대형 크리스마스트리와 LED 조명, 크리스마스 포토존으로 꾸며 매일 저녁 5시부터 11시까지 불을 밝혀요.",
-      "how_to_go": "5호선 발산역 1번 출구를 나오면 광장이 바로 앞이에요. 9호선 마곡나루역에서는 지도 기준 도보 약 10분(0.7km).",
-      "checkpoint": "낮에는 조명이 꺼져 있어요. 해가 진 뒤 17시부터가 제대로 된 모습이고 12/28이 마지막 날이에요. 주말 저녁은 포토존 줄이 길어 평일이 편해요.",
-      "tags": [
-        "크리스마스",
-        "빛축제",
-        "포토존",
-        "마곡",
-        "강서구"
       ],
       "verified_at": "2026-12-07"
     },
@@ -1958,38 +1863,6 @@
         "전시",
         "웹소설",
         "캐릭터·애니"
-      ],
-      "verified_at": "2026-12-17"
-    },
-    {
-      "id": "starship-2027-seasons-greetings-jamsil",
-      "title": "스타쉽 2027 시즌그리팅 팝업스토어",
-      "area": "잠실",
-      "category": "팝업",
-      "place": "잠실 롯데월드몰 B1 팝업스토어",
-      "address": "서울 송파구 올림픽로 300 롯데월드몰 지하 1층",
-      "lat": 37.5137129859207,
-      "lng": 127.104301829165,
-      "start_date": "2026-12-17",
-      "end_date": "2026-12-28",
-      "hours": "매일 10:30~22:00 (50분 회차 운영)",
-      "admission": "무료 (MD·시즌그리팅 별도 구매)",
-      "reservation": "네이버 사전예약 또는 현장 PLVE 앱 웨이팅 (입장 시 신분증 확인)",
-      "official_url": "https://kstyle.bntnews.co.kr/articles/7bed56dd-3018-4790-a546-183abaeaa859",
-      "official_label": "스타쉽 공식 발표 보도",
-      "source_url": "https://kstyle.bntnews.co.kr/articles/7bed56dd-3018-4790-a546-183abaeaa859",
-      "source_name": "스타쉽엔터테인먼트 발표 보도 (2026-12-11)",
-      "image_url": null,
-      "image_credit": null,
-      "summary": "아이브(미니브)·몬스타엑스(몬뭉치엑스)·이동욱·크래비티·키키 등 스타쉽 소속 아티스트의 첫 통합 시즌 그리팅 전시·MD 팝업.",
-      "how_to_go": "잠실역 1·2·10·11번 출구 연결 롯데월드몰 지하 1층",
-      "checkpoint": "네이버 예약 시 예약자 명의 실물 신분증 지참 필수",
-      "tags": [
-        "스타쉽",
-        "아이브",
-        "몬스타엑스",
-        "잠실",
-        "롯데월드몰"
       ],
       "verified_at": "2026-12-17"
     },
