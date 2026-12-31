@@ -870,6 +870,42 @@
     // Cloudflare Web Analytics는 페이지뷰만 집계합니다. 클릭 이벤트는 GA4로 보냅니다.
   }
 
+  /* ---------- 유입 채널 표시 (?ref=threads_jp 같은 링크) ----------
+     링크 끝에 ?ref=이름을 붙여 공유하면, GA4가 유입 소스를 읽을 수 있게
+     utm_source·utm_medium을 자동으로 붙이고 그 이름을 세션에 기억한다. */
+  var REF_KEY = "popupRadarRef";
+  var REF_SOCIAL = ["threads", "instagram", "insta", "x", "twitter", "tiktok", "youtube", "facebook", "red", "xiaohongshu"];
+  var currentRef = null;
+
+  function refMedium(name) {
+    for (var i = 0; i < REF_SOCIAL.length; i++) if (name.indexOf(REF_SOCIAL[i]) === 0) return "social";
+    return "referral";
+  }
+  function captureRef() {
+    var q;
+    try { q = new URLSearchParams(window.location.search); } catch (e) { return null; }
+    var raw = q.get("ref");
+    if (raw) {
+      var name = String(raw).toLowerCase().replace(/[^0-9a-z_\-]/g, "").slice(0, 40);
+      if (name) {
+        currentRef = name;
+        try { sessionStorage.setItem(REF_KEY, name); } catch (e) {}
+        if (!q.get("utm_source")) {
+          try {
+            var url = new URL(window.location.href);
+            url.searchParams.set("utm_source", name);
+            url.searchParams.set("utm_medium", refMedium(name));
+            if (!url.searchParams.get("utm_campaign")) url.searchParams.set("utm_campaign", "popup-radar");
+            history.replaceState(null, "", url.toString());
+          } catch (e) {}
+        }
+        return name;
+      }
+    }
+    try { currentRef = sessionStorage.getItem(REF_KEY); } catch (e) {}
+    return currentRef;
+  }
+
   function groupOf(p) { return GROUP_OF[p.category] || "전시·볼거리"; }
   function areaOf(p) { return AREA_OF[p.area] || "전국·지방"; }
   function catKey(p) { return CAT_KEY[p.category] || "popup"; }
@@ -2457,6 +2493,7 @@
   buildChips();
   readDateFromUrl();
   readShareFromUrl();
+  captureRef();
   loadAnalytics();
 
   // load
@@ -2469,7 +2506,7 @@
       // 실제 오늘 기준으로 끝났거나 데이터에서 빠진 찜은 이때 정리한다.
       var cleanedWish = pruneWishList();
       render();
-      trackEvent("page_view", { total: (json.popups || []).length, shared: !!sharedIds, date: refDate() });
+      trackEvent("page_view", { total: (json.popups || []).length, shared: !!sharedIds, date: refDate(), ref: currentRef || "" });
       if (cleanedWish) toast("끝난 찜 " + cleanedWish + "개를 목록에서 정리했어요");
     })
     .catch(function (err) {

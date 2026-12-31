@@ -212,6 +212,27 @@ var AFFILIATE_CONFIG = {
 - 값이 비어 있어도 이벤트는 `window.__popupRadarEvents`(최근 100개)에 쌓여서, 브라우저 콘솔에서 `__popupRadarEvents`로 바로 확인할 수 있습니다.
 - **Cloudflare Web Analytics는 페이지뷰만 집계하고 커스텀 이벤트를 받지 않습니다.** 클릭·필터 이벤트는 GA4(`ga4Id`)로 보냅니다.
 
+## 유입 채널 표시 (`?ref=`)
+
+공유 링크 끝에 `?ref=이름`을 붙이면 페이지가 열릴 때 그 값을 읽어
+`utm_source=이름`, `utm_medium=social|referral`, `utm_campaign=popup-radar`를 주소에 자동으로 채워 넣고(`history.replaceState`, 주소에 `utm_source`가 이미 있으면 그대로 둠),
+그 이름을 세션에 기억합니다. 페이지뷰 이벤트에도 `ref`가 실립니다.
+
+- `utm_source`가 붙으므로 GA4 **보고서 → 획득 → 트래픽 획득**에서 채널별로 그대로 보입니다.
+- `threads` `instagram` `x` `twitter` `tiktok` `youtube` `facebook` `red` `xiaohongshu`로 시작하면 `utm_medium=social`, 나머지는 `referral`.
+- 값은 소문자 영문·숫자·`_` `-`만 남기고 40자까지 다듬습니다.
+- 이미 쓰는 공유 쿼리(`?d=`, `?wish=`)와 함께 붙여도 서로 지우지 않습니다.
+
+쓰는 이름 예시:
+
+| 채널 | 링크 |
+| --- | --- |
+| 스레드(일본어) | `https://roro0913.github.io/seoul-popup-radar/?ref=threads_jp` |
+| 인스타그램 | `https://roro0913.github.io/seoul-popup-radar/?ref=instagram` |
+| X | `https://roro0913.github.io/seoul-popup-radar/?ref=x` |
+| 네이버 블로그 | `https://roro0913.github.io/seoul-popup-radar/?ref=naver_blog` |
+| 검은망고 | `https://roro0913.github.io/seoul-popup-radar/?ref=mangomarket` |
+
 ## 상단 배지 필터 · 기준일 미리보기
 
 상단 통계 배지는 모두 `<button>`이고, 한 번 더 누르면 해제되는 토글입니다.
